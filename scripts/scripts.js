@@ -1481,6 +1481,112 @@ if (resultsList) {
   }
 }
 
+// ===== MORE LIKE THIS =====
+// Three games close to the one on screen. With quiz answers, they
+// must fit the player's vibe and party size (the same rule as the
+// results), so the suggestions never drift from what was asked for.
+// Then games sharing the most genres come first, then the most vibe,
+// party, session and difficulty tags, then the best-reviewed.
+
+function countShared(first = [], second = []) {
+  return first.filter((tag) => second.includes(tag)).length;
+}
+
+function findSimilarGames(game, games, answers, count = 3) {
+  const hasAnswers = Boolean(answers.mood && answers.company);
+
+  const sharedGenres = (other) => countShared(game.genres, other.genres);
+  const sharedTags = (other) =>
+    countShared(game.mood, other.mood) +
+    countShared(game.company, other.company) +
+    countShared(game.time, other.time) +
+    countShared(game.effort, other.effort);
+
+  function compareSimilar(first, second) {
+    return (
+      sharedGenres(second) - sharedGenres(first) ||
+      sharedTags(second) - sharedTags(first) ||
+      getReviewRank(second) - getReviewRank(first) ||
+      second.reviewCount - first.reviewCount ||
+      first.name.localeCompare(second.name)
+    );
+  }
+
+  const others = games.filter((other) => {
+    return other.id !== game.id && other.reviewCount >= 5000;
+  });
+
+  const fitsAnswers = (other) =>
+    other.mood.includes(answers.mood) &&
+    (answers.company === "any" || other.company.includes(answers.company));
+
+  const sharesVibe = (other) => countShared(game.mood, other.mood) > 0;
+
+  // First choice: games that fit the answers (or, without answers,
+  // share this game's vibe). If that leaves fewer than three, the
+  // rest come from games sharing this game's vibe.
+  const preferred = others
+    .filter(hasAnswers ? fitsAnswers : sharesVibe)
+    .sort(compareSimilar);
+
+  const backup = others
+    .filter((other) => sharesVibe(other) && !preferred.includes(other))
+    .sort(compareSimilar);
+
+  return [...preferred, ...backup].slice(0, count);
+}
+
+function showSimilarGames(game, games, answers) {
+  const section = document.querySelector("#similar-games");
+
+  if (!section) {
+    return;
+  }
+
+  const list = section.querySelector(".similar-games-list");
+  const similarGames = findSimilarGames(game, games, answers);
+
+  // Each link keeps the quiz answers (and where the player came
+  // from), so "Back to results" and the fit line still work there.
+  const linkParams = new URLSearchParams(window.location.search);
+
+  list.replaceChildren(
+    ...similarGames.map((other) => {
+      const item = document.createElement("li");
+      const card = document.createElement("article");
+      const image = document.createElement("img");
+      const copy = document.createElement("div");
+      const title = document.createElement("h3");
+      const link = document.createElement("a");
+      const summary = document.createElement("p");
+
+      card.className = "similar-card";
+
+      image.src = other.headerImage;
+      image.alt = "";
+      image.width = 460;
+      image.height = 215;
+      image.loading = "lazy";
+
+      linkParams.set("id", other.id);
+      link.className = "similar-link";
+      link.href = `game-details.html?${linkParams}`;
+      link.textContent = other.name;
+
+      copy.className = "similar-copy";
+      summary.textContent = other.summary;
+
+      title.append(link);
+      copy.append(title, summary);
+      card.append(image, copy);
+      item.append(card);
+      return item;
+    })
+  );
+
+  section.hidden = similarGames.length === 0;
+}
+
 // ===== GAME DETAILS =====
 
 const detailsContainer = document.querySelector("#game-details");
@@ -1867,6 +1973,8 @@ if (detailsContainer) {
       if (backdropSource) {
         paintBackdrop([backdropSource]);
       }
+
+      showSimilarGames(game, games, answers);
     } catch (error) {
       detailsStatus.textContent =
         "Game information could not be loaded. Please try refreshing the page.";
