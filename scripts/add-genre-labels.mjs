@@ -67,7 +67,7 @@ const labelsById = {
   1364780: ["Fighting", "Arcade"],
   1997040: ["Card battler", "Strategy"],
   504230: ["Platformer", "Story-rich"],
-  2767030: ["Hero shooter", "Third-person shooter"],
+  311210: ["FPS", "Zombies co-op"],
   359550: ["FPS", "Tactical shooter"]
 };
 
