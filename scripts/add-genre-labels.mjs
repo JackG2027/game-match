@@ -61,7 +61,12 @@ const labelsById = {
   2325290: ["Social adventure", "Exploration"],
   880940: ["Party game", "Board game"],
   3241660: ["Co-op horror", "Physics"],
-  1435790: ["Escape room", "Puzzle"]
+  1435790: ["Escape room", "Puzzle"],
+  960090: ["Tower defense", "Strategy"],
+  1509960: ["Co-op puzzle", "Platformer"],
+  1364780: ["Fighting", "Arcade"],
+  1997040: ["Card battler", "Strategy"],
+  504230: ["Platformer", "Story-rich"]
 };
 
 async function addGenreLabels() {

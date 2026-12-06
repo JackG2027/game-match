@@ -4268,5 +4268,362 @@
       "checkedAt": "2026-12-04",
       "source": "CheapShark"
     }
+  },
+  {
+    "id": 960090,
+    "name": "Bloons TD 6",
+    "summary": "Pop waves of balloons with monkey towers.",
+    "description": "Place and upgrade monkey towers to pop waves of balloons before they get through, solo or in co-op with up to four players.",
+    "steamUrl": "https://store.steampowered.com/app/960090/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/960090/header.jpg?t=1782123772",
+    "mood": [
+      "relaxing"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "reviewCount": 402436,
+    "reviewLabel": "Overwhelmingly Positive",
+    "reviewsCheckedAt": "2026-12-06",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/960090/ss_c8525f327db944b0c0b9cedeeeca15c5c55797a2.600x338.jpg?t=1782123772",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/960090/ss_c8525f327db944b0c0b9cedeeeca15c5c55797a2.1920x1080.jpg?t=1782123772",
+        "alt": "Monkey towers pop a line of balloons along a stone path through a grassy field."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/960090/ss_4134980ce3fd32fa19b0cb9bc0ecd25674a92a90.600x338.jpg?t=1782123772",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/960090/ss_4134980ce3fd32fa19b0cb9bc0ecd25674a92a90.1920x1080.jpg?t=1782123772",
+        "alt": "Monkeys zap balloons with purple lightning in an autumn forest."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/960090/ss_4267806278ff810e3dd04a63b732b1b89019d57d.600x338.jpg?t=1782123772",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/960090/ss_4267806278ff810e3dd04a63b732b1b89019d57d.1920x1080.jpg?t=1782123772",
+        "alt": "Rings of fire burst around blue-and-white blimps on a grassy map."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/960090/ss_a20e85177d96408281e0672927f8e9137c1f423a.600x338.jpg?t=1782123772",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/960090/ss_a20e85177d96408281e0672927f8e9137c1f423a.1920x1080.jpg?t=1782123772",
+        "alt": "A boss balloon pushes through a crowd of towers on a volcanic island."
+      }
+    ],
+    "developers": [
+      "Ninja Kiwi"
+    ],
+    "steamGenres": [
+      "Strategy"
+    ],
+    "storeCheckedAt": "2026-12-06",
+    "isFree": false,
+    "priceCents": 279,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-06",
+    "genres": [
+      "Tower defense",
+      "Strategy"
+    ],
+    "priceHistory": {
+      "lowestCents": 99,
+      "lowestDate": "2019-11-26",
+      "checkedAt": "2026-12-06",
+      "source": "CheapShark"
+    }
+  },
+  {
+    "id": 1509960,
+    "name": "Pico Park",
+    "summary": "Cute co-op puzzles for two to eight friends.",
+    "description": "Stack, push, and carry each other through short puzzle levels where every player is needed to reach the exit.",
+    "steamUrl": "https://store.steampowered.com/app/1509960/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1509960/header.jpg?t=1740033204",
+    "mood": [
+      "relaxing"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "medium",
+      "high"
+    ],
+    "reviewCount": 30079,
+    "reviewLabel": "Very Positive",
+    "reviewsCheckedAt": "2026-12-06",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1509960/ss_d54c6fd82d8c804939d136356eda364295a788cd.600x338.jpg?t=1740033204",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1509960/ss_d54c6fd82d8c804939d136356eda364295a788cd.1920x1080.jpg?t=1740033204",
+        "alt": "Colourful pixel cats stack into a tower to reach a button across a gap."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1509960/ss_f356434b667dd6f5ff948a87d4d8486d29e31b36.600x338.jpg?t=1740033204",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1509960/ss_f356434b667dd6f5ff948a87d4d8486d29e31b36.1920x1080.jpg?t=1740033204",
+        "alt": "Cats hang from a ledge on ropes to lower a teammate down to a key."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1509960/ss_a2075d021825129e4b297d217f517cc8ea410d45.600x338.jpg?t=1740033204",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1509960/ss_a2075d021825129e4b297d217f517cc8ea410d45.1920x1080.jpg?t=1740033204",
+        "alt": "Cats stand on each other's heads beside a wall of zigzag lasers."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1509960/ss_829139a0569f3a9f02786c7729800d9e4354814a.600x338.jpg?t=1740033204",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1509960/ss_829139a0569f3a9f02786c7729800d9e4354814a.1920x1080.jpg?t=1740033204",
+        "alt": "Cats in hard hats climb steps made of blocks in their own colours."
+      }
+    ],
+    "developers": [
+      "TECOPARK"
+    ],
+    "steamGenres": [
+      "Action",
+      "Casual",
+      "Indie"
+    ],
+    "storeCheckedAt": "2026-12-06",
+    "isFree": false,
+    "priceCents": 499,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-06",
+    "genres": [
+      "Co-op puzzle",
+      "Platformer"
+    ],
+    "priceHistory": {
+      "lowestCents": 349,
+      "lowestDate": "2024-02-26",
+      "checkedAt": "2026-12-06",
+      "source": "CheapShark"
+    }
+  },
+  {
+    "id": 1364780,
+    "name": "Street Fighter 6",
+    "summary": "One-on-one fights, online or side by side.",
+    "description": "Pick a fighter and battle head to head in quick rounds, online or locally, with simpler Modern controls for newer players.",
+    "steamUrl": "https://store.steampowered.com/app/1364780/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1364780/header.jpg?t=1796270712",
+    "mood": [
+      "competitive",
+      "energetic"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "solo",
+      "duo"
+    ],
+    "effort": [
+      "medium",
+      "high"
+    ],
+    "reviewCount": 84009,
+    "reviewLabel": "Very Positive",
+    "reviewsCheckedAt": "2026-12-06",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1364780/ss_ed46aaa9ed94dd6f35a703070f8df16cee5aef61.600x338.jpg?t=1796270712",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1364780/ss_ed46aaa9ed94dd6f35a703070f8df16cee5aef61.1920x1080.jpg?t=1796270712",
+        "alt": "Two fighters trade glowing blows beneath a cherry blossom tree."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1364780/ss_10191fb5ab48cee99d7a43e636db9202938f143e.600x338.jpg?t=1796270712",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1364780/ss_10191fb5ab48cee99d7a43e636db9202938f143e.1920x1080.jpg?t=1796270712",
+        "alt": "A boxer in a star-patterned jacket throws a punch in a back alley."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1364780/ss_a381f1b3b450c18900d47b991ce8e7456e9cdba5.600x338.jpg?t=1796270712",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1364780/ss_a381f1b3b450c18900d47b991ce8e7456e9cdba5.1920x1080.jpg?t=1796270712",
+        "alt": "A crowd gathers around two players at an arcade cabinet."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1364780/ss_387137f8cccb048c35a8685634372e97785d40aa.600x338.jpg?t=1796270712",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1364780/ss_387137f8cccb048c35a8685634372e97785d40aa.1920x1080.jpg?t=1796270712",
+        "alt": "A fighter runs down a busy city street lined with neon billboards."
+      }
+    ],
+    "developers": [
+      "CAPCOM Co., Ltd."
+    ],
+    "steamGenres": [
+      "Action",
+      "Adventure"
+    ],
+    "storeCheckedAt": "2026-12-06",
+    "isFree": false,
+    "priceCents": 1999,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-06",
+    "genres": [
+      "Fighting",
+      "Arcade"
+    ],
+    "priceHistory": {
+      "lowestCents": 1360,
+      "lowestDate": "2026-10-23",
+      "checkedAt": "2026-12-06",
+      "source": "CheapShark"
+    }
+  },
+  {
+    "id": 1997040,
+    "name": "Marvel Snap",
+    "summary": "Marvel card battles that last about three minutes.",
+    "description": "Build a twelve-card deck of Marvel heroes and villains, then win two of three locations in quick matches against other players.",
+    "steamUrl": "https://store.steampowered.com/app/1997040/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1997040/47bfae67977f349b56d1cfdceba9e6f9f9f4951e/header.jpg?t=1782145280",
+    "mood": [
+      "competitive"
+    ],
+    "time": [
+      "quick"
+    ],
+    "company": [
+      "solo"
+    ],
+    "effort": [
+      "low",
+      "medium"
+    ],
+    "reviewCount": 35691,
+    "reviewLabel": "Mostly Positive",
+    "reviewsCheckedAt": "2026-12-06",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1997040/7f1670ed0cc90cb56894f0652c7185b2f87d18a5/ss_7f1670ed0cc90cb56894f0652c7185b2f87d18a5.600x338.jpg?t=1782145280",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1997040/7f1670ed0cc90cb56894f0652c7185b2f87d18a5/ss_7f1670ed0cc90cb56894f0652c7185b2f87d18a5.1920x1080.jpg?t=1782145280",
+        "alt": "Hero cards face off across three locations on a floating asteroid."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1997040/19ca9629dd7846507d6fe0f8374fda8f290d19d8/ss_19ca9629dd7846507d6fe0f8374fda8f290d19d8.600x338.jpg?t=1782145280",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1997040/19ca9629dd7846507d6fe0f8374fda8f290d19d8/ss_19ca9629dd7846507d6fe0f8374fda8f290d19d8.1920x1080.jpg?t=1782145280",
+        "alt": "A match on a cluttered table, with cards played at three locations."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1997040/d47d1038edc8a0c2d0fe121008050d4c01adfe0d/ss_d47d1038edc8a0c2d0fe121008050d4c01adfe0d.600x338.jpg?t=1782145280",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1997040/d47d1038edc8a0c2d0fe121008050d4c01adfe0d/ss_d47d1038edc8a0c2d0fe121008050d4c01adfe0d.1920x1080.jpg?t=1782145280",
+        "alt": "A glowing deck slams onto the board as a player raises the stakes."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1997040/43b137d737d6cc805da7f5477c1ad00e75ffaf21/ss_43b137d737d6cc805da7f5477c1ad00e75ffaf21.600x338.jpg?t=1782145280",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1997040/43b137d737d6cc805da7f5477c1ad00e75ffaf21/ss_43b137d737d6cc805da7f5477c1ad00e75ffaf21.1920x1080.jpg?t=1782145280",
+        "alt": "A deck builder showing rows of Marvel hero cards."
+      }
+    ],
+    "developers": [
+      "Second Dinner Studios, Inc."
+    ],
+    "steamGenres": [
+      "Casual",
+      "Strategy",
+      "Free To Play"
+    ],
+    "storeCheckedAt": "2026-12-06",
+    "isFree": true,
+    "priceCents": 0,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-06",
+    "genres": [
+      "Card battler",
+      "Strategy"
+    ]
+  },
+  {
+    "id": 504230,
+    "name": "Celeste",
+    "summary": "A tough climbing platformer with a heartfelt story.",
+    "description": "Help Madeline climb a mountain through hundreds of precise jumping challenges, with an assist mode for anyone who wants it easier.",
+    "steamUrl": "https://store.steampowered.com/app/504230/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/header.jpg?t=1714089525",
+    "mood": [
+      "immersive",
+      "energetic"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "solo"
+    ],
+    "effort": [
+      "high"
+    ],
+    "reviewCount": 151124,
+    "reviewLabel": "Overwhelmingly Positive",
+    "reviewsCheckedAt": "2026-12-06",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/ss_03bfe6bd5ddac7f747c8d2aa1a4f82cfd53c6dcb.600x338.jpg?t=1714089525",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/ss_03bfe6bd5ddac7f747c8d2aa1a4f82cfd53c6dcb.1920x1080.jpg?t=1714089525",
+        "alt": "Madeline climbs a cliff in the rain under a pink sunset sky."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/ss_4b0f0222341b64a37114033aca9994551f27c161.600x338.jpg?t=1714089525",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/ss_4b0f0222341b64a37114033aca9994551f27c161.1920x1080.jpg?t=1714089525",
+        "alt": "Madeline dashes over spiked ruins in a snowy city at night."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/ss_832ef0f27c3d6efdaa4b5d1cc896dce0999bc9e8.600x338.jpg?t=1714089525",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/ss_832ef0f27c3d6efdaa4b5d1cc896dce0999bc9e8.1920x1080.jpg?t=1714089525",
+        "alt": "Glowing red hearts hang above a dark red cavern."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/ss_1ad297c2044cdcf450ee83e56350cafb590da755.600x338.jpg?t=1714089525",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/ss_1ad297c2044cdcf450ee83e56350cafb590da755.1920x1080.jpg?t=1714089525",
+        "alt": "Madeline arrives at a snowy cabin at the foot of the mountain."
+      }
+    ],
+    "developers": [
+      "Maddy Makes Games Inc.",
+      "Extremely OK Games, Ltd."
+    ],
+    "steamGenres": [
+      "Action",
+      "Adventure",
+      "Indie"
+    ],
+    "storeCheckedAt": "2026-12-06",
+    "isFree": false,
+    "priceCents": 499,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-06",
+    "genres": [
+      "Platformer",
+      "Story-rich"
+    ],
+    "priceHistory": {
+      "lowestCents": 199,
+      "lowestDate": "2024-06-27",
+      "checkedAt": "2026-12-06",
+      "source": "CheapShark"
+    }
   }
 ]
