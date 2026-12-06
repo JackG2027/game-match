@@ -852,7 +852,10 @@ if (resultsList) {
 
   if (backToQuiz && isSurprise) {
     backToQuiz.href = "quiz.html?fresh=1";
-    backToQuiz.textContent = "Take the quiz for picks that fit";
+    // A step forward, not back, so the back chevron goes.
+    backToQuiz.querySelector(".icon").remove();
+    backToQuiz.querySelector(".control-label").textContent =
+      "Take the quiz for picks that fit";
   } else if (backToQuiz) {
     const quizUrl = new URL("quiz.html", window.location.href);
 
@@ -1125,8 +1128,11 @@ if (resultsList) {
         getMatchExplanation(game, quizAnswers);
     }
 
-    card.querySelector(".game-reviews").textContent =
-      `${game.reviewLabel} · ${game.reviewCount.toLocaleString()} reviews`;
+    // Rating and count on their own lines, so every card's review
+    // rows line up instead of wrapping at different words.
+    card.querySelector(".game-review-rating").textContent = game.reviewLabel;
+    card.querySelector(".game-review-total").textContent =
+      `${game.reviewCount.toLocaleString()} reviews`;
 
     const detailsLink = card.querySelector(".game-details-link");
     const detailsUrl = new URL("game-details.html", window.location.href);
@@ -1241,10 +1247,8 @@ if (resultsList) {
     nextSetButton.disabled = !nextSet;
     // The step from the last full-match set into the close matches says
     // where it goes.
-    nextSetButton.textContent =
-      !isClose && nextSet?.kind === "close"
-        ? "Close matches →"
-        : "Next set →";
+    nextSetButton.querySelector(".control-label").textContent =
+      !isClose && nextSet?.kind === "close" ? "Close matches" : "Next set";
     setCount.textContent =
       `${isClose ? "Close matches" : "Full matches"} · set ${set.number} of ${set.total}`;
 
@@ -1649,6 +1653,7 @@ if (detailsContainer) {
   const detailsStatus = document.querySelector("#game-details-status");
   const detailsTemplate = document.querySelector("#game-details-template");
   const backLink = document.querySelector("#back-to-results");
+  const backLabel = backLink.querySelector(".control-label");
   const detailsTitle = document.querySelector("#game-details-title");
   const detailsParams = new URLSearchParams(window.location.search);
   const gameId = Number(detailsParams.get("id"));
@@ -1667,14 +1672,14 @@ if (detailsContainer) {
   // From "Surprise me", it is the same three random picks.
   if (fromHome) {
     backLink.href = "index.html";
-    backLink.textContent = "← Back to home";
+    backLabel.textContent = "Back to home";
   } else if (detailsParams.get("surprise") === "1") {
-    backLink.textContent = "← Back to surprise picks";
+    backLabel.textContent = "Back to surprise picks";
   } else if (!detailsParams.get("mood")) {
     // No quiz answers came along, so there are no results to go back
     // to (they would be empty); home is the honest way back.
     backLink.href = "index.html";
-    backLink.textContent = "← Back to home";
+    backLabel.textContent = "Back to home";
   }
 
   // A link that leads to no game: a real heading, a plain reason, and
@@ -2000,7 +2005,6 @@ if (detailsContainer) {
 
       const steamLink = content.querySelector(".game-steam-link");
       steamLink.href = game.steamUrl;
-      steamLink.textContent = "View on Steam";
 
       detailsContainer.replaceChildren(content);
 

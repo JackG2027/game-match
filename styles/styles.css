@@ -73,6 +73,13 @@
   --card-inset: min(var(--space-6), 24px);
   --radius-card: 1rem;
   --radius-control: 0.5rem;
+  /* Every one-line control (buttons, links styled as buttons, badges)
+     is a capsule; anything that can wrap keeps rounded corners. */
+  --radius-pill: 999px;
+  /* Icons are drawn at the weight of the text beside them: bold labels
+     get a heavier stroke than regular ones. */
+  --icon-stroke-bold: 0.125em;
+  --icon-stroke-regular: 0.085em;
 }
 /* Each vibe also has its own way of moving. The cards deal in, lift
    and settle in the vibe's character: amber rises smoothly, Relaxing
@@ -280,7 +287,8 @@ main:focus {
   top: var(--space-4);
   left: var(--space-4);
   z-index: 10;
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-pill);
   background: var(--accent);
   color: var(--background);
   transform: translateY(-200%);
@@ -331,7 +339,37 @@ main:focus {
   margin: var(--space-6) 0 var(--space-16);
 }
 
+/* ===== ICONS ===== */
+/* One drawn set: a chevron for moving around the site and an up-right
+   arrow for links that leave it. Each is as tall as the capital
+   letters beside it and sits centred on them (in Atkinson Hyperlegible
+   the middle of the capitals is the middle of the line, so plain flex
+   centring lines them up). The stroke keeps its width at any size and
+   follows the label's weight through --icon-stroke. */
+.icon {
+  flex-shrink: 0;
+  height: 1.25em;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--icon-stroke, var(--icon-stroke-bold));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon path {
+  vector-effect: non-scaling-stroke;
+}
+.icon-chevron {
+  width: 0.625em;
+}
+.icon-external {
+  width: 1.25em;
+}
+
 /* ===== ACTION HIERARCHY ===== */
+/* Capsules, like system buttons: one height (3rem, above the 44px
+   touch minimum), one shape, and the label and its icon set close
+   together as one unit. */
 .primary-link,
 .primary-button,
 .secondary-link,
@@ -339,11 +377,11 @@ main:focus {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
+  gap: 0.375em;
   min-height: 3rem;
   padding: var(--space-3) var(--space-6);
   border: 1px solid transparent;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.4;
@@ -384,10 +422,30 @@ button:disabled {
 .results-reset-link {
   display: inline-flex;
   align-items: center;
+  gap: 0.25em;
   min-height: 3rem;
   color: var(--muted);
   font-size: 1rem;
   text-decoration: underline;
+}
+/* Quiet text links with an icon ("Back to results"): the underline
+   runs under the words only, never under the chevron, and the chevron
+   is drawn at the regular weight of the words. */
+.details-back-link,
+#quiz-home,
+.results-actions .secondary-link {
+  --icon-stroke: var(--icon-stroke-regular);
+  gap: 0.25em;
+}
+.details-back-link {
+  text-decoration: none;
+}
+.details-back-link .control-label,
+#quiz-home .control-label,
+.results-actions .secondary-link .control-label {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
 }
 .text-link:hover,
 .details-back-link:hover,
@@ -882,7 +940,7 @@ button:disabled {
   border-color: transparent;
   color: var(--muted);
   font-weight: 400;
-  text-decoration: underline;
+  text-decoration: none;
 }
 #quiz-home:hover {
   background: transparent;
@@ -1189,7 +1247,7 @@ body {
 .results-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: last baseline;
   justify-content: space-between;
   gap: var(--space-6) var(--space-12);
   margin-bottom: var(--space-8);
@@ -1410,32 +1468,39 @@ body {
   font-size: 0.875rem;
   line-height: 1.5;
 }
-/* Outlined button: stands out on each card without three solid fills. */
+/* Rating over count, the same two lines on every card. */
+.game-review-rating,
+.game-review-total {
+  display: block;
+}
+.game-review-total {
+  font-variant-numeric: tabular-nums;
+}
+/* Tinted capsule: a soft wash of the vibe colour with the label in
+   full colour, so each card has a clear button without three solid
+   fills competing in a row. Hover deepens the wash. The transparent
+   border shows as a real outline in forced colours. */
 .game-details-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
+  gap: 0.375em;
   width: 100%;
   min-height: 3rem;
   padding: var(--space-3) var(--space-6);
-  border: 2px solid var(--accent);
-  border-radius: var(--radius-control);
-  background: transparent;
-  color: var(--accent);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  /* The vibe colour lifted a little toward white, so the label clears
+     4.5:1 on the wash in every vibe, hover included. */
+  color: color-mix(in srgb, var(--accent) 70%, var(--text));
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.4;
   text-decoration: none;
 }
-.game-details-link svg {
-  flex-shrink: 0;
-  width: 1.25rem;
-  height: 1.25rem;
-}
 .game-details-link:hover {
-  background: var(--accent);
-  color: var(--background);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
 }
 /* Every set has a label above its cards: full or close matches. */
 .results-group {
@@ -1456,7 +1521,7 @@ body {
   gap: var(--space-4);
   margin-top: var(--space-8);
 }
-/* Both buttons share one width (wide enough for "Close matches →"),
+/* Both buttons share one width (wide enough for "Close matches" and its chevron),
    so neither moves when its label changes, and the count between
    them stays centred. */
 .results-pagination button {
@@ -1489,7 +1554,7 @@ body {
   padding-inline: 0;
   color: var(--muted);
   font-weight: 400;
-  text-decoration: underline;
+  text-decoration: none;
 }
 .results-actions .secondary-link:hover {
   background: transparent;
@@ -1578,7 +1643,9 @@ body {
   padding: var(--space-2) var(--space-4);
   border: 1px solid
     color-mix(in srgb, var(--accent) 25%, rgb(255 255 255 / 0.08));
-  border-radius: var(--radius-card);
+  /* Half its one-line height: a capsule on one line, rounded corners
+     when it wraps on a phone. */
+  border-radius: 1.375rem;
   background: color-mix(in srgb, var(--background) 70%, transparent);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
@@ -1905,6 +1972,7 @@ body {
   border-bottom: 1px solid var(--rule);
 }
 .document-link {
+  --icon-stroke: var(--icon-stroke-regular);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1918,11 +1986,6 @@ body {
 }
 .document-link:hover {
   color: var(--accent);
-}
-.document-link svg {
-  flex-shrink: 0;
-  width: 1.125rem;
-  height: 1.125rem;
 }
 
 /* ===== PAGE TRANSITIONS ===== */
@@ -2555,7 +2618,7 @@ body {
     margin-inline-end: calc(-1 * var(--space-3));
     padding: 0 var(--space-3);
     border: 0;
-    border-radius: var(--radius-control);
+    border-radius: var(--radius-pill);
     background: transparent;
     color: var(--text);
     font: inherit;
