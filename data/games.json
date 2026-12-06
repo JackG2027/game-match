@@ -4625,5 +4625,144 @@
       "checkedAt": "2026-12-06",
       "source": "CheapShark"
     }
+  },
+  {
+    "id": 2767030,
+    "name": "Marvel Rivals",
+    "summary": "Six-versus-six team battles as Marvel heroes.",
+    "description": "Pick a Marvel hero or villain and fight for objectives in quick six-versus-six matches, queuing alone or with friends.",
+    "steamUrl": "https://store.steampowered.com/app/2767030/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2767030/7478b178af13d5ca22214631366b08e867f7f9b0/header_alt_assets_11.jpg?t=1796112012",
+    "mood": [
+      "competitive",
+      "energetic"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "medium",
+      "high"
+    ],
+    "reviewCount": 430311,
+    "reviewLabel": "Mostly Positive",
+    "reviewsCheckedAt": "2026-12-06",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2767030/4174c78ff09f2bab0582ede54bf8a5a83cc92097/ss_4174c78ff09f2bab0582ede54bf8a5a83cc92097.600x338.jpg?t=1796112012",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2767030/4174c78ff09f2bab0582ede54bf8a5a83cc92097/ss_4174c78ff09f2bab0582ede54bf8a5a83cc92097.1920x1080.jpg?t=1796112012",
+        "alt": "A hero dashes through a purple shield on a jungle temple map."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2767030/6c0420edcebe1ebfcf4a66bd4611e8a9100ae7f7/ss_6c0420edcebe1ebfcf4a66bd4611e8a9100ae7f7.600x338.jpg?t=1796112012",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2767030/6c0420edcebe1ebfcf4a66bd4611e8a9100ae7f7/ss_6c0420edcebe1ebfcf4a66bd4611e8a9100ae7f7.1920x1080.jpg?t=1796112012",
+        "alt": "Nightcrawler perches on a balcony above a fight in a glowing palace."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2767030/5d74010ff9fe5c67c99e3ec4afc4ebce926fe780/ss_5d74010ff9fe5c67c99e3ec4afc4ebce926fe780.600x338.jpg?t=1796112012",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2767030/5d74010ff9fe5c67c99e3ec4afc4ebce926fe780/ss_5d74010ff9fe5c67c99e3ec4afc4ebce926fe780.1920x1080.jpg?t=1796112012",
+        "alt": "Doctor Strange casts a spell at enemies inside a jungle ruin."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2767030/34cd58834c8f6a6c3a08ccf24848d0daf8b7d60d/ss_34cd58834c8f6a6c3a08ccf24848d0daf8b7d60d.600x338.jpg?t=1796112012",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2767030/34cd58834c8f6a6c3a08ccf24848d0daf8b7d60d/ss_34cd58834c8f6a6c3a08ccf24848d0daf8b7d60d.1920x1080.jpg?t=1796112012",
+        "alt": "Thanos raises the Infinity Gauntlet beneath a hovering starship."
+      }
+    ],
+    "developers": [
+      "NetEase Games"
+    ],
+    "steamGenres": [
+      "Action",
+      "Adventure",
+      "Casual",
+      "Massively Multiplayer",
+      "Racing",
+      "RPG",
+      "Strategy",
+      "Free To Play"
+    ],
+    "storeCheckedAt": "2026-12-06",
+    "isFree": true,
+    "priceCents": 0,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-06",
+    "genres": [
+      "Hero shooter",
+      "Third-person shooter"
+    ]
+  },
+  {
+    "id": 359550,
+    "name": "Rainbow Six Siege",
+    "summary": "Tactical five-versus-five raids where walls break.",
+    "description": "Choose an operator and attack or defend in tense five-versus-five rounds, using gadgets and breakable walls to outplay the other team.",
+    "steamUrl": "https://store.steampowered.com/app/359550/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359550/115300433a2281080a7227de8b09e1e120b33c40/header_alt_assets_29.jpg?t=1796294343",
+    "mood": [
+      "competitive"
+    ],
+    "time": [
+      "hour"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "high"
+    ],
+    "reviewCount": 1578096,
+    "reviewLabel": "Very Positive",
+    "reviewsCheckedAt": "2026-12-06",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359550/707f4f200fe1b17ffc10dc16f9d5388ba5788645/ss_707f4f200fe1b17ffc10dc16f9d5388ba5788645.600x338.jpg?t=1796294343",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359550/707f4f200fe1b17ffc10dc16f9d5388ba5788645/ss_707f4f200fe1b17ffc10dc16f9d5388ba5788645.1920x1080.jpg?t=1796294343",
+        "alt": "A team lines up beside a barricaded door, ready to breach."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359550/7886f2e5f4ee37f7ff86527fdfdf122c58babcc3/ss_7886f2e5f4ee37f7ff86527fdfdf122c58babcc3.600x338.jpg?t=1796294343",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359550/7886f2e5f4ee37f7ff86527fdfdf122c58babcc3/ss_7886f2e5f4ee37f7ff86527fdfdf122c58babcc3.1920x1080.jpg?t=1796294343",
+        "alt": "Two attackers push into a room through a shattered wall."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359550/8bfb6b56f2b976bc50f8086424172156457f396a/ss_8bfb6b56f2b976bc50f8086424172156457f396a.600x338.jpg?t=1796294343",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359550/8bfb6b56f2b976bc50f8086424172156457f396a/ss_8bfb6b56f2b976bc50f8086424172156457f396a.1920x1080.jpg?t=1796294343",
+        "alt": "An operator aims through a broken doorway into an office."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359550/95f0d691f313ccd1b913c1e9c016ffaf89bcd8af/ss_95f0d691f313ccd1b913c1e9c016ffaf89bcd8af.600x338.jpg?t=1796294343",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359550/95f0d691f313ccd1b913c1e9c016ffaf89bcd8af/ss_95f0d691f313ccd1b913c1e9c016ffaf89bcd8af.1920x1080.jpg?t=1796294343",
+        "alt": "A defender holds a gadget as an attacker breaks through a wall."
+      }
+    ],
+    "developers": [
+      "Ubisoft Montreal"
+    ],
+    "steamGenres": [
+      "Action",
+      "Free To Play"
+    ],
+    "storeCheckedAt": "2026-12-06",
+    "isFree": true,
+    "priceCents": 0,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-06",
+    "genres": [
+      "FPS",
+      "Tactical shooter"
+    ]
   }
 ]
