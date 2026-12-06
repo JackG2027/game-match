@@ -2367,10 +2367,14 @@ body {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
   }
+  /* List rows, like the results and More like this cards: artwork at
+     list-row size (40%, never wider than 11rem, so tablets don't get
+     a 290px cover), the title's capitals level with the top of the
+     artwork, and the same 17px title over 14px summary. */
   .home-preview-card {
     display: grid;
-    grid-template-columns: 40% minmax(0, 1fr);
-    align-items: center;
+    grid-template-columns: min(40%, 11rem) minmax(0, 1fr);
+    align-items: start;
     column-gap: var(--space-4);
   }
   .home-preview-card img {
@@ -2380,7 +2384,9 @@ body {
     padding-top: 0;
   }
   .home-preview-copy h3 {
-    font-size: 1rem;
+    margin-bottom: var(--space-2);
+    font-size: 1.0625rem;
+    text-box: trim-both cap alphabetic;
   }
   .quiz-page,
   .results-page,
