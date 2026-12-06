@@ -1037,6 +1037,34 @@ body {
   .game-details-page .page-backdrop {
     --backdrop-height: 30rem;
   }
+  /* On phones the quiz scrolls past a band at the top, so picking a
+     vibe changed art nobody could see. Here the art stays pinned behind
+     the whole screen instead, dimmer than the band and evenly dimmed
+     top to bottom, so it reads as a quiet tint behind every question.
+     The answer cards are solid, and the text over the art keeps more
+     contrast than it has under the band's lightest point. */
+  .quiz-page .page-backdrop {
+    --backdrop-strength: 0.4;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100lvh;
+  }
+  .quiz-page .backdrop-stack {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .quiz-page .page-backdrop::after {
+    background: color-mix(in srgb, var(--background) 60%, transparent);
+  }
+  /* The page-change animation gives <main> its own layer, which would
+     paint the pinned art over the footer. The footer sits above it on
+     a solid background, so the art ends where the page does. */
+  .quiz-page ~ .site-footer {
+    position: relative;
+    background: var(--background);
+  }
 }
 
 /* Glass: frosted panels only where text and controls sit over the art,
@@ -1469,6 +1497,59 @@ body {
 }
 .results-reset-link {
   margin-inline-start: auto;
+}
+
+/* Under the last set: a hairline, then the note that the list is
+   done and the other vibes, each named in its own colour. */
+.results-end {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--rule);
+}
+.results-end h2 {
+  font-size: 1.5rem;
+}
+.results-end p {
+  margin: var(--space-1) 0 0;
+  color: var(--muted);
+}
+.results-end-vibes {
+  margin-top: var(--space-6);
+}
+.results-end-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.vibe-link {
+  gap: var(--space-3);
+  padding-inline: var(--space-4);
+}
+.vibe-link--relaxing {
+  --option-colour: var(--relaxing);
+}
+.vibe-link--energetic {
+  --option-colour: var(--energetic);
+}
+.vibe-link--immersive {
+  --option-colour: var(--immersive);
+}
+.vibe-link--competitive {
+  --option-colour: var(--competitive);
+}
+.vibe-link-name {
+  color: var(--option-colour);
+}
+.vibe-link-count {
+  color: var(--muted);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.vibe-link:hover {
+  border-color: var(--option-colour);
 }
 
 /* ===== DETAILS: GALLERY AND OPEN INFORMATION COLUMN ===== */
@@ -2363,6 +2444,14 @@ body {
   .results-pagination button {
     min-width: 0;
     padding-inline: var(--space-3);
+  }
+  /* The other vibes stack at one width, name left and count right. */
+  .results-end-list {
+    flex-direction: column;
+  }
+  .vibe-link {
+    justify-content: space-between;
+    width: 100%;
   }
   .results-actions {
     flex-direction: column;

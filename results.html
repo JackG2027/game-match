@@ -154,6 +154,24 @@
         </button>
       </nav>
 
+      <!-- Shown under the last set, so players know they've seen every
+           match and where to go next. Below the set buttons, so they
+           never move. scripts.js fills it in. -->
+      <section
+        class="results-end"
+        id="results-end"
+        aria-labelledby="results-end-title"
+        hidden
+      >
+        <h2 id="results-end-title">That's every match</h2>
+        <p id="results-end-note"></p>
+
+        <div class="results-end-vibes" id="results-end-vibes" hidden>
+          <p>Same session, party and difficulty, another vibe:</p>
+          <ul class="results-end-list"></ul>
+        </div>
+      </section>
+
       <template id="game-card-template">
         <li>
           <article class="game-card">

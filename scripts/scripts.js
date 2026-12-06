@@ -883,6 +883,8 @@ if (resultsList) {
   const nextSetButton = document.querySelector("#next-set");
   const setCount = document.querySelector("#results-set-count");
 
+  const endOfResults = document.querySelector("#results-end");
+
   const gamesPerSet = 3;
   const requestedSet = Number(quizParams.get("set"));
 
@@ -1205,6 +1207,7 @@ if (resultsList) {
     if (!set) {
       groupLabel.hidden = true;
       setNavigation.hidden = true;
+      endOfResults.hidden = true;
       resultsList.replaceChildren();
       resultsStatus.textContent =
         "No suitable games found in our current collection. Try changing your answers.";
@@ -1265,6 +1268,9 @@ if (resultsList) {
         `${noExact}Showing ${range} of ${closeGames.length} close matches.`;
     }
 
+    // The last set says the list is done.
+    endOfResults.hidden = Boolean(nextSet);
+
     updateResultsUrl();
 
     // The first game of each set sets the art behind the page.
@@ -1273,6 +1279,74 @@ if (resultsList) {
     if (setArt) {
       paintBackdrop([setArt]);
     }
+  }
+
+  // Your vibe and party size must fit. A game that misses on
+  // session length or difficulty (one, not both) is a close match.
+  function findMatches(answers) {
+    const candidates = cachedGames
+      .filter((game) => {
+        const moodMatches = game.mood.includes(answers.mood);
+
+        const companyMatches =
+          answers.company === "any" || game.company.includes(answers.company);
+
+        const enoughReviews = game.reviewCount >= 5000;
+
+        return moodMatches && companyMatches && enoughReviews;
+      })
+      .sort(compareMatches);
+
+    return {
+      exact: candidates.filter((game) => getMatchScore(game, answers) === 4),
+      close: candidates.filter((game) => getMatchScore(game, answers) === 3)
+    };
+  }
+
+  // ===== END OF RESULTS =====
+  // Under the last set: how many games there were, and the other vibes
+  // with the same three answers, each with how many games it has, so
+  // the next step is one click instead of a trip back to the quiz.
+  function fillEndOfResults() {
+    const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "es"}`;
+
+    document.querySelector("#results-end-note").textContent = closeGames.length
+      ? exactGames.length
+        ? `You've seen all ${plural(exactGames.length, "full match")} and ${plural(closeGames.length, "close match")}.`
+        : `You've seen all ${plural(closeGames.length, "close match")}.`
+      : `You've seen all ${exactGames.length} ${exactGames.length === 1 ? "game" : "games"} that fit your answers. None are one answer off, so there are no close matches.`;
+
+    const vibeLinks = knownMoods
+      .filter((mood) => mood !== quizAnswers.mood)
+      .map((mood) => {
+        const { exact, close } = findMatches({ ...quizAnswers, mood });
+        return { mood, count: exact.length + close.length };
+      })
+      .filter(({ count }) => count > 0)
+      .map(({ mood, count }) => {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        const name = document.createElement("span");
+        const total = document.createElement("span");
+        const vibeUrl = new URL(window.location.href);
+
+        vibeUrl.searchParams.set("mood", mood);
+        vibeUrl.searchParams.delete("set");
+
+        link.className = `secondary-link vibe-link vibe-link--${mood}`;
+        link.href = vibeUrl.href;
+        name.className = "vibe-link-name";
+        name.textContent = answerLabels.mood[mood];
+        total.className = "vibe-link-count";
+        total.textContent = `${count} ${count === 1 ? "game" : "games"}`;
+
+        link.append(name, total);
+        item.append(link);
+        return item;
+      });
+
+    document.querySelector(".results-end-list").replaceChildren(...vibeLinks);
+    document.querySelector("#results-end-vibes").hidden = !vibeLinks.length;
   }
 
   async function loadGames() {
@@ -1323,34 +1397,14 @@ if (resultsList) {
     try {
       await getGames();
 
-      // Your vibe and party size must fit. A game that misses on
-      // session length or difficulty (one, not both) is a close match.
-      const candidates = cachedGames
-        .filter((game) => {
-          const moodMatches = game.mood.includes(quizAnswers.mood);
-
-          const companyMatches =
-            quizAnswers.company === "any" ||
-            game.company.includes(quizAnswers.company);
-
-          const enoughReviews = game.reviewCount >= 5000;
-
-          return moodMatches && companyMatches && enoughReviews;
-        })
-        .sort(compareMatches);
-
-      exactGames = candidates.filter((game) => {
-        return getMatchScore(game, quizAnswers) === 4;
-      });
-      closeGames = candidates.filter((game) => {
-        return getMatchScore(game, quizAnswers) === 3;
-      });
+      ({ exact: exactGames, close: closeGames } = findMatches(quizAnswers));
 
       resultSets = [
         ...toSets(exactGames, "exact"),
         ...toSets(closeGames, "close")
       ];
       currentSet = Math.max(1, Math.min(currentSet, resultSets.length));
+      fillEndOfResults();
       showSet();
       holdGridHeight();
       // Measure again once the web fonts are in: they set the wrapping.
