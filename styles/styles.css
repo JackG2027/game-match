@@ -1930,10 +1930,11 @@ body {
   font-size: 1rem;
 }
 /* After the quiz: three short steps, each topped with a segment of
-   the quiz's progress bar. */
+   the quiz's progress bar. One column, like the stage list above, so
+   no step is left alone on a row of its own. */
 .next-steps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
   margin: var(--space-6) 0 0;
   padding: 0;
