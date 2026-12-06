@@ -1390,13 +1390,18 @@ body {
   line-height: 1.4;
   box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 0.4);
 }
-/* Compact cards: the cover is small (it starts 1rem in), so the badge
-   shrinks and tucks just inside the cover's corner. */
+/* Compact cards: the cover is too small to carry a badge without
+   hiding the game's logo, so the badge leaves the art and sits in
+   the space just under it, aligned with its left edge. */
 @media (max-width: 979px) {
   .game-top-pick {
-    top: calc(1rem + 0.25rem);
-    left: calc(1rem + 0.25rem);
+    position: static;
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: start;
+    margin-top: var(--space-2);
     padding: 0 var(--space-2);
+    box-shadow: none;
     font-size: 0.75rem;
   }
 }
@@ -1424,7 +1429,7 @@ body {
   align-items: flex-start;
   padding: var(--card-inset);
 }
-.game-card h2 {
+.game-card .game-title {
   margin-bottom: var(--space-2);
   font-size: 1.5rem;
   line-height: 1.25;
@@ -2703,14 +2708,22 @@ body {
 .similar-games-list > li {
   min-width: 0;
 }
+/* A lockup, like a row in an app store: artwork and text centred on
+   each other, so a card whose neighbour runs taller keeps even space
+   above and below instead of a gap at the bottom. The artwork sits
+   in a narrow inset whose corners are concentric with the card's
+   (card radius minus the inset). The slim inset leaves the text
+   more room, so titles and summaries wrap less. */
 .similar-card {
+  --similar-inset: 0.625rem;
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  align-items: start;
+  align-items: center;
   column-gap: var(--space-4);
   height: 100%;
-  padding: var(--space-4);
+  padding: var(--similar-inset) var(--space-4) var(--similar-inset)
+    var(--similar-inset);
   border-radius: var(--radius-card);
   background: var(--surface);
 }
@@ -2720,12 +2733,16 @@ body {
   height: auto;
   aspect-ratio: 460 / 215;
   object-fit: contain;
-  border-radius: 0.5rem;
+  border-radius: calc(var(--radius-card) - var(--similar-inset));
   background: var(--background);
+  /* A faint inner edge, so dark artwork (Valheim's night forest)
+     still reads as a picture against the card. */
+  outline: 1px solid rgb(255 255 255 / 0.08);
+  outline-offset: -1px;
 }
 .similar-copy h3 {
-  margin-bottom: var(--space-1);
-  font-size: 1.125rem;
+  margin-bottom: 0.125rem;
+  font-size: 1.0625rem;
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
@@ -2733,7 +2750,7 @@ body {
   margin: 0;
   color: var(--muted);
   font-size: 0.875rem;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 /* The title link covers the whole card, so the artwork is clickable
    too, while screen readers hear one link: the game's name. */
@@ -2767,6 +2784,11 @@ body {
   .similar-games-list {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
+  }
+  /* As a full-width list the artwork keeps a list-row size (at most
+     11rem) instead of growing with the screen and dwarfing the text. */
+  .similar-card {
+    grid-template-columns: min(40%, 11rem) minmax(0, 1fr);
   }
 }
 /* The same quick, plain lift as the homepage previews. */
@@ -2811,9 +2833,11 @@ body {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
   }
+  /* Artwork at list-row size: 40% on phones, never wider than 11rem,
+     so on tablets it doesn't dwarf the title beside it. */
   .game-card {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-columns: min(40%, 11rem) minmax(0, 1fr);
     grid-template-rows: auto 1fr;
     align-items: start;
     column-gap: var(--space-4);
@@ -2828,15 +2852,31 @@ body {
   .game-card-copy {
     display: contents;
   }
-  .game-card h2 {
+  /* The title's box is trimmed to its capitals, so the top of the
+     letters lines up with the top of the artwork instead of sitting
+     a few pixels lower. */
+  .game-card .game-title {
     grid-column: 2;
-    margin-bottom: var(--space-1);
+    grid-row: 1;
+    margin-bottom: var(--space-2);
     font-size: 1.125rem;
+    text-box: trim-both cap alphabetic;
   }
   .game-card .game-summary {
     grid-column: 2;
+    grid-row: 2;
     margin: 0;
     font-size: 0.875rem;
+  }
+  /* The Top pick card gets a third row: the summary runs on past the
+     artwork's foot, and the badge sits in the space under the artwork
+     instead of covering the small cover. Only this card has the row,
+     so the others keep their tighter spacing. */
+  .game-card:has(.game-top-pick) {
+    grid-template-rows: auto auto auto;
+  }
+  .game-card:has(.game-top-pick) .game-summary {
+    grid-row: 2 / 4;
   }
   .game-card .game-match,
   .game-card .game-reviews,
@@ -2850,6 +2890,19 @@ body {
   .game-card .game-reviews {
     margin: var(--space-2) 0 var(--space-3);
     padding-top: 0;
+  }
+  /* Stacked cards have no neighbour to line up with, so the rating
+     and count share one line again; the count never splits. */
+  .game-card .game-review-rating,
+  .game-card .game-review-total {
+    display: inline;
+  }
+  .game-card .game-review-total {
+    white-space: nowrap;
+  }
+  .game-card .game-review-total::before {
+    content: " · ";
+    content: " · " / "";
   }
 }
 
