@@ -2036,6 +2036,12 @@ if (detailsContainer) {
 
         requestedImage = index;
         image.hidden = false;
+        // The strip's tiny copy, already downloaded, is plenty for the
+        // blurred fill behind the picture.
+        image.parentElement.style.setProperty(
+          "--stage-art",
+          `url("${getStripVersion(selectedImage)}")`
+        );
         image.alt = selectedImage.alt;
         galleryStatus.textContent = "";
 

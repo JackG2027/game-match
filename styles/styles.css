@@ -1260,8 +1260,8 @@ body {
 }
 
 /* On the details page, one frosted panel holds the description and the
-   facts beside the gallery. Only where the two columns sit side by
-   side; on phones the text stacks under the wash's fade. */
+   facts: beside the gallery on wide screens, under it on tablets. On
+   phones the text stacks under the wash's fade instead. */
 @media (min-width: 769px) {
   .game-details-layout {
     isolation: isolate;
@@ -1295,6 +1295,39 @@ body {
   }
   .game-details-layout > .game-info {
     padding-bottom: var(--space-6);
+  }
+}
+/* Tablets: side by side, the gallery would be a narrow strip beside a
+   panel whose facts stack one per row. Instead the gallery runs the
+   full width on top and the panel sits under it, flush with the
+   gallery's edges, its facts in two columns. */
+@media (min-width: 769px) and (max-width: 1199px) {
+  .game-details-layout::before {
+    margin: 0;
+  }
+  .game-details-layout > .game-about,
+  .game-details-layout > .game-info {
+    padding-inline: var(--space-6);
+  }
+  .game-details-layout .game-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Side by side: when the info panel runs taller than the gallery, the
+   picture grows to meet it instead of leaving the left column half
+   empty: up to 4:3 (75% of its width), past which the bands would
+   outweigh the image, and any height still left falls below the
+   credit. */
+@media (min-width: 1200px) {
+  .game-details-layout > .game-gallery {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    container-type: inline-size;
+  }
+  .game-details-layout .gallery-stage {
+    flex: 1 0 auto;
+    max-height: 75cqw;
   }
 }
 /* Browsers without frosted glass get solid panels instead. */
@@ -1802,6 +1835,17 @@ body {
   grid-area: about;
   min-width: 0;
 }
+/* Tablets stack the gallery over the panel (see the panel's rules). */
+@media (min-width: 769px) and (max-width: 1199px) {
+  .game-details-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      "gallery"
+      "about"
+      "info";
+  }
+}
 .game-gallery {
   grid-area: gallery;
 }
@@ -1812,27 +1856,42 @@ body {
 .game-info {
   min-width: 0;
 }
-.gallery-main-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  /* A visible frame keeps the box the same size for every image: the
-     wider cover art leaves bands above and below, and the frame shows
-     those bands belong to the box rather than looking like gaps. */
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
-  border-radius: 0.75rem;
-  object-fit: contain;
-  background: var(--surface);
-}
 /* Previous and next sit on the image's edges as small frosted circles,
    like a photo viewer's: always there (touch screens have no hover),
    quiet enough not to cover the picture, 44px to tap. The chevrons are
    the same icons as the buttons, centred in the circle. */
+/* The stage is the frame: the same box for every image, never
+   cropping it. Where an image doesn't fill the box (the wider cover
+   art, or a stage grown taller beside a long info panel), a blurred,
+   dimmed copy of it fills the bands, so they read as part of the
+   picture rather than gaps. scripts.js passes the copy in --stage-art. */
 .gallery-stage {
   position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  border-radius: 0.75rem;
+  background: var(--surface);
+  isolation: isolate;
+}
+.gallery-stage::before {
+  position: absolute;
+  z-index: -1;
+  inset: -2rem;
+  background: var(--stage-art, none) center / cover no-repeat;
+  content: "";
+  filter: blur(28px) brightness(0.5) saturate(1.1);
+}
+.gallery-stage:has(> .gallery-main-image[hidden]) {
+  display: none;
 }
 .gallery-main-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
   touch-action: pan-y;
 }
 .gallery-arrow {
@@ -1867,6 +1926,25 @@ body {
   border-color: color-mix(in srgb, var(--accent) 70%, transparent);
   background: color-mix(in srgb, var(--background) 80%, transparent);
   color: var(--accent);
+}
+/* With a pointer, the arrows stay faint over the picture and come up
+   as the pointer moves onto it, fully on the arrow itself or with
+   keyboard focus. Touch screens have no hover, so they keep a middle
+   strength there and rely on the swipe as well. */
+.gallery-arrow {
+  opacity: 0.6;
+}
+@media (hover: hover) {
+  .gallery-arrow {
+    opacity: 0.5;
+  }
+  .gallery-stage:hover .gallery-arrow {
+    opacity: 0.8;
+  }
+}
+.gallery-stage .gallery-arrow:hover,
+.gallery-arrow:focus-visible {
+  opacity: 1;
 }
 .gallery-thumbnails {
   display: grid;
@@ -2333,6 +2411,7 @@ body {
   }
   .gallery-arrow {
     transition:
+      opacity 200ms ease,
       color 160ms ease,
       background-color 160ms ease,
       border-color 160ms ease,
@@ -2768,6 +2847,7 @@ body {
   /* Keep the 2 × 2 sheet on phones: every value is short enough to
      wrap within half the width, and it saves two rows of scrolling. */
   .game-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--space-4);
   }
   .game-facts dd {
@@ -2826,6 +2906,7 @@ body {
   .gallery-arrow {
     border-color: ButtonText;
     background: ButtonFace;
+    opacity: 1;
   }
   .quiz-progress a[aria-current="step"] {
     outline: 1px solid Highlight;
@@ -2937,14 +3018,26 @@ body {
   margin-top: var(--space-16);
 }
 /* The end of the page offers the way back again (and Edit answers),
-   after a hairline, so nobody has to scroll up to leave. */
+   so nobody has to scroll up to leave. Centred on its own under the
+   cards, it reads as the page's close. The way back takes the soft
+   vibe fill of the cards' buttons: the main choice here, while the
+   solid fill stays with View on Steam, the page's main action. */
 .details-end-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-3);
   margin-top: var(--space-12);
-  padding-top: var(--space-8);
-  border-top: 1px solid var(--rule);
+}
+.secondary-link--tinted {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  /* Lifted toward white so the label clears 4.5:1 in every vibe. */
+  color: color-mix(in srgb, var(--accent) 70%, var(--text));
+}
+.secondary-link--tinted:hover {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
 }
 .details-end-actions[hidden] {
   display: none;
