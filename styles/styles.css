@@ -73,6 +73,17 @@
   --card-inset: min(var(--space-6), 24px);
   --radius-card: 1rem;
   --radius-control: 0.5rem;
+  /* One type scale, named like system text styles, so every size on
+     the site is a step on it. Display titles (the condensed face) and
+     the logo keep their own sizes. */
+  --text-title-1: 2rem;
+  --text-title-2: 1.75rem;
+  --text-title-3: 1.5rem;
+  --text-headline: 1.25rem;
+  --text-body: 1.125rem;
+  --text-callout: 1rem;
+  --text-subhead: 0.9375rem;
+  --text-footnote: 0.875rem;
   /* Every one-line control (buttons, links styled as buttons, badges)
      is a capsule; anything that can wrap keeps rounded corners. */
   --radius-pill: 999px;
@@ -157,7 +168,7 @@ body {
   background: var(--background);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 1.125rem;
+  font-size: var(--text-body);
   line-height: 1.6;
 }
 h1,
@@ -178,6 +189,11 @@ h2,
 h3 {
   font-family: var(--font-body);
   font-weight: 700;
+}
+/* Bold headings at 24px and up close in very slightly, the way system
+   type tightens at large sizes; smaller text keeps its own spacing. */
+h2 {
+  letter-spacing: -0.01em;
 }
 p {
   max-width: 65ch;
@@ -233,7 +249,7 @@ main:focus {
   align-items: center;
   min-height: 3rem;
   font-family: var(--font-heading);
-  font-size: 2rem;
+  font-size: var(--text-title-1);
   font-weight: 700;
   line-height: 1;
   text-decoration: none;
@@ -303,7 +319,7 @@ main:focus {
   padding-block: 1.6rem;
   border-top: 1px solid var(--rule);
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--text-footnote);
   line-height: 1.5;
 }
 .site-footer .container {
@@ -382,7 +398,7 @@ main:focus {
   padding: var(--space-3) var(--space-6);
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
-  font-size: 1rem;
+  font-size: var(--text-callout);
   font-weight: 700;
   line-height: 1.4;
   text-align: center;
@@ -425,7 +441,7 @@ button:disabled {
   gap: 0.25em;
   min-height: 3rem;
   color: var(--muted);
-  font-size: 1rem;
+  font-size: var(--text-callout);
   text-decoration: underline;
 }
 /* Quiet text links with an icon ("Back to results"): the underline
@@ -480,7 +496,7 @@ button:disabled {
   max-width: 38ch;
   margin: 0;
   color: var(--muted);
-  font-size: 1.25rem;
+  font-size: var(--text-headline);
   text-wrap: pretty;
 }
 .stage-map {
@@ -524,7 +540,7 @@ button:disabled {
   border-radius: 50%;
   background: var(--background);
   color: var(--muted);
-  font-size: 1rem;
+  font-size: var(--text-callout);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -535,14 +551,14 @@ button:disabled {
   color: var(--background);
 }
 .stage-name {
-  font-size: 1rem;
+  font-size: var(--text-callout);
   font-weight: 700;
   overflow-wrap: anywhere;
 }
 .stage-map .primary-link {
   width: 100%;
   min-height: 3.5rem;
-  font-size: 1.125rem;
+  font-size: var(--text-body);
 }
 /* The shortcut for anyone who'd rather skip the stages: outlined, so
    the quiz stays the obvious first move. */
@@ -554,7 +570,7 @@ button:disabled {
   max-width: none;
   margin: var(--space-4) 0 0;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--text-callout);
   text-align: center;
 }
 .home-collection {
@@ -564,7 +580,7 @@ button:disabled {
 }
 .home-collection > h2 {
   margin-bottom: var(--space-6);
-  font-size: 1.5rem;
+  font-size: var(--text-title-2);
 }
 .home-collection-grid {
   display: grid;
@@ -614,13 +630,13 @@ button:disabled {
 }
 .home-preview-copy h3 {
   margin-bottom: var(--space-1);
-  font-size: 1.125rem;
+  font-size: var(--text-headline);
   line-height: 1.3;
 }
 .home-preview-copy p {
   margin: 0;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--text-callout);
   line-height: 1.5;
 }
 
@@ -636,12 +652,12 @@ button:disabled {
 .quiz-page > p {
   margin: 0 0 var(--space-8);
   color: var(--muted);
-  font-size: 1rem;
+  font-size: var(--text-callout);
 }
 .quiz-progress > p {
   margin: 0;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--text-callout);
   font-variant-numeric: tabular-nums;
 }
 .quiz-progress ol {
@@ -674,7 +690,7 @@ button:disabled {
   /* Fill and track share one 3px line so the fill sits flush. */
   background-size: 0% 3px, 100% 3px;
   color: var(--muted);
-  font-size: 1rem;
+  font-size: var(--text-callout);
   text-decoration: none;
 }
 .quiz-progress a::before {
@@ -686,7 +702,7 @@ button:disabled {
   height: 1.75rem;
   border: 1px solid var(--border);
   border-radius: 50%;
-  font-size: 0.875rem;
+  font-size: var(--text-footnote);
   font-weight: 700;
 }
 .quiz-progress a.is-complete {
@@ -743,7 +759,7 @@ button:disabled {
   max-width: 100%;
   margin-bottom: var(--space-6);
   padding: 0;
-  font-size: 2rem;
+  font-size: var(--text-title-1);
   font-weight: 700;
   line-height: 1.25;
   text-wrap: balance;
@@ -751,7 +767,7 @@ button:disabled {
 .quiz-question > p {
   margin: calc(-1 * var(--space-3)) 0 var(--space-6);
   color: var(--muted);
-  font-size: 1rem;
+  font-size: var(--text-callout);
 }
 .quiz-options {
   display: grid;
@@ -778,7 +794,7 @@ button:disabled {
   flex: 1;
   min-width: 0;
   font-family: var(--font-body);
-  font-size: 1.25rem;
+  font-size: var(--text-headline);
   font-weight: 700;
   line-height: 1.3;
 }
@@ -791,14 +807,14 @@ button:disabled {
 }
 .option-note {
   color: var(--muted);
-  font-size: 0.9375rem;
+  font-size: var(--text-callout);
   line-height: 1.4;
 }
 .option-selected {
   visibility: hidden;
   opacity: 0;
   color: var(--option-colour);
-  font-size: 0.875rem;
+  font-size: var(--text-footnote);
   font-weight: 700;
 }
 /* Same three states for every question:
@@ -1277,11 +1293,11 @@ body {
 .answer-summary dt {
   margin-bottom: var(--space-1);
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--text-subhead);
 }
 .answer-summary dd {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--text-body);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -1300,7 +1316,7 @@ body {
 #results-status {
   margin: 0;
   color: var(--muted);
-  font-size: 1rem;
+  font-size: var(--text-body);
 }
 .results-toolbar #results-status {
   flex: 1 1 16rem;
@@ -1322,7 +1338,7 @@ body {
 /* Card titles are h3s under their set's heading (h2s on the surprise
    page); they read the same size either way. */
 .game-grid .game-title {
-  font-size: 1.5rem;
+  font-size: var(--text-title-3);
 }
 /* Cards side by side share their row heights (subgrid), so a summary
    or title that wraps to two lines pushes the whole row down together:
@@ -1385,7 +1401,7 @@ body {
   border-radius: 999px;
   background: var(--accent);
   color: var(--background);
-  font-size: 0.875rem;
+  font-size: var(--text-footnote);
   font-weight: 700;
   line-height: 1.4;
   box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 0.4);
@@ -1402,7 +1418,7 @@ body {
     margin-top: var(--space-2);
     padding: 0 var(--space-2);
     box-shadow: none;
-    font-size: 0.75rem;
+    font-size: var(--text-footnote);
   }
 }
 @media (forced-colors: active) {
@@ -1431,14 +1447,14 @@ body {
 }
 .game-card .game-title {
   margin-bottom: var(--space-2);
-  font-size: 1.5rem;
+  font-size: var(--text-title-3);
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
 .game-card .game-summary {
   margin: 0 0 var(--space-6);
   color: var(--muted);
-  font-size: 1rem;
+  font-size: var(--text-callout);
   line-height: 1.5;
 }
 .game-match {
@@ -1451,10 +1467,14 @@ body {
   padding-top: var(--space-4);
   border-top: 1px solid var(--border);
 }
+/* The score and the reason are what a player scans for, so they read
+   at full size: a large accent score and the reason in full-contrast
+   body text, not fine print. */
 .game-match-score {
   color: var(--accent);
-  font-size: 1.125rem;
+  font-size: var(--text-title-3);
   font-weight: 700;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -1462,7 +1482,8 @@ body {
   flex: 1 1 10rem;
   min-width: 0;
   margin: 0;
-  font-size: 0.875rem;
+  color: var(--text);
+  font-size: var(--text-callout);
   line-height: 1.5;
 }
 .game-card .game-reviews {
@@ -1470,10 +1491,16 @@ body {
   margin: auto 0 var(--space-3);
   padding-top: var(--space-2);
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--text-subhead);
   line-height: 1.5;
 }
-/* Rating over count, the same two lines on every card. */
+/* The rating is the headline of the review line. */
+.game-review-rating {
+  color: var(--text);
+  font-weight: 700;
+}
+/* Rating over count: the bold rating is the line's headline, and the
+   two lines match on every card at every width. */
 .game-review-rating,
 .game-review-total {
   display: block;
@@ -1499,7 +1526,7 @@ body {
   /* The vibe colour lifted a little toward white, so the label clears
      4.5:1 on the wash in every vibe, hover included. */
   color: color-mix(in srgb, var(--accent) 70%, var(--text));
-  font-size: 1rem;
+  font-size: var(--text-callout);
   font-weight: 700;
   line-height: 1.4;
   text-decoration: none;
@@ -1512,7 +1539,7 @@ body {
   margin-bottom: var(--space-6);
 }
 .results-group h2 {
-  font-size: 1.5rem;
+  font-size: var(--text-title-2);
 }
 .results-group p {
   margin: var(--space-1) 0 0;
@@ -1535,7 +1562,7 @@ body {
 .results-set-count {
   flex: 1;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--text-callout);
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
@@ -1577,7 +1604,7 @@ body {
   border-top: 1px solid var(--rule);
 }
 .results-end h2 {
-  font-size: 1.5rem;
+  font-size: var(--text-title-2);
 }
 .results-end p {
   margin: var(--space-1) 0 0;
@@ -1654,10 +1681,10 @@ body {
   background: color-mix(in srgb, var(--background) 70%, transparent);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  font-size: 1rem;
+  font-size: var(--text-body);
 }
 .details-fit .game-match-score {
-  font-size: 1.25rem;
+  font-size: var(--text-title-3);
 }
 .details-fit-reason {
   flex: 0 1 auto;
@@ -1666,7 +1693,7 @@ body {
 #game-details-status {
   margin: 0 0 var(--space-6);
   color: var(--muted);
-  font-size: 1rem;
+  font-size: var(--text-callout);
 }
 #game-details-status:empty {
   margin: 0;
@@ -1750,7 +1777,7 @@ body {
 .gallery-credit {
   margin: var(--space-3) 0 0;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--text-footnote);
   line-height: 1.5;
 }
 .gallery-status:empty {
@@ -1759,7 +1786,7 @@ body {
 .game-details-layout > .game-description {
   max-width: 65ch;
   margin: 0;
-  font-size: 1.125rem;
+  font-size: var(--text-body);
   line-height: 1.65;
 }
 /* A 2 × 2 sheet: what the game is (genres, developer) on top, and what
@@ -1782,7 +1809,7 @@ body {
 .game-facts dt {
   margin-bottom: var(--space-2);
   color: color-mix(in srgb, var(--accent) 60%, var(--muted));
-  font-size: 0.875rem;
+  font-size: var(--text-footnote);
   font-weight: 700;
   letter-spacing: 0.06em;
   line-height: 1.4;
@@ -1790,12 +1817,12 @@ body {
 }
 .game-facts dd {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--text-callout);
   overflow-wrap: break-word;
 }
 .game-facts .game-price,
 .game-facts .game-review-label {
-  font-size: 1.25rem;
+  font-size: var(--text-headline);
   font-weight: 700;
   line-height: 1.3;
   text-wrap: balance;
@@ -1809,13 +1836,13 @@ body {
 .game-facts .game-review-count {
   margin-top: var(--space-1);
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--text-subhead);
   font-variant-numeric: tabular-nums;
 }
 .game-snapshot {
   margin: var(--space-6) 0 var(--space-8);
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--text-footnote);
   line-height: 1.5;
 }
 .game-info .primary-link {
@@ -1844,7 +1871,7 @@ body {
 .page-intro p {
   margin: 0;
   color: var(--muted);
-  font-size: 1.125rem;
+  font-size: var(--text-body);
   line-height: 1.65;
 }
 .reading-content {
@@ -1857,7 +1884,7 @@ body {
 }
 .reading-content h2 {
   margin-bottom: var(--space-4);
-  font-size: 1.5rem;
+  font-size: var(--text-title-2);
 }
 .reading-content p {
   margin: 0 0 var(--space-4);
@@ -1922,12 +1949,12 @@ body {
 .stage-guide .stage-name {
   display: block;
   margin-bottom: var(--space-1);
-  font-size: 1.125rem;
+  font-size: var(--text-body);
   line-height: 1.5;
 }
 .stage-guide p {
   color: var(--muted);
-  font-size: 1rem;
+  font-size: var(--text-callout);
 }
 /* After the quiz: three short steps, each topped with a segment of
    the quiz's progress bar. One column, like the stage list above, so
@@ -1963,11 +1990,11 @@ body {
 .next-steps strong {
   display: block;
   margin-bottom: var(--space-1);
-  font-size: 1.125rem;
+  font-size: var(--text-body);
 }
 .next-steps p {
   color: var(--muted);
-  font-size: 1rem;
+  font-size: var(--text-callout);
 }
 .document-grid {
   margin: var(--space-6) 0 0;
@@ -1987,7 +2014,7 @@ body {
   padding-block: var(--space-3);
   border-top: 1px solid var(--rule);
   color: var(--text);
-  font-size: 1rem;
+  font-size: var(--text-callout);
   text-decoration: underline;
 }
 .document-link:hover {
@@ -2355,7 +2382,7 @@ body {
   }
   .home-lede {
     max-width: 34ch;
-    font-size: 1.0625rem;
+    font-size: var(--text-body);
     line-height: 1.5;
   }
   .stage-map {
@@ -2370,7 +2397,7 @@ body {
   /* List rows, like the results and More like this cards: artwork at
      list-row size (40%, never wider than 11rem, so tablets don't get
      a 290px cover), the title's capitals level with the top of the
-     artwork, and the same 17px title over 14px summary. */
+     artwork, and the same 18px title over 15px summary. */
   .home-preview-card {
     display: grid;
     grid-template-columns: min(40%, 11rem) minmax(0, 1fr);
@@ -2385,8 +2412,11 @@ body {
   }
   .home-preview-copy h3 {
     margin-bottom: var(--space-2);
-    font-size: 1.0625rem;
+    font-size: var(--text-body);
     text-box: trim-both cap alphabetic;
+  }
+  .home-preview-copy p {
+    font-size: var(--text-subhead);
   }
   .quiz-page,
   .results-page,
@@ -2401,14 +2431,14 @@ body {
     margin-bottom: var(--space-8);
   }
   .quiz-question legend {
-    font-size: 1.5rem;
+    font-size: var(--text-title-3);
   }
   .quiz-options {
     grid-template-columns: minmax(0, 1fr);
   }
   /* Stay at 20px bold (large text) so dimmed cards keep 3:1 contrast. */
   .option-name {
-    font-size: 1.25rem;
+    font-size: var(--text-headline);
   }
   /* The buttons stay pinned to the bottom of the screen, so after a
      pick the next step is in reach without scrolling for it. The bar
@@ -2456,7 +2486,7 @@ body {
     grid-auto-columns: 5rem;
   }
   .game-details-layout > .game-description {
-    font-size: 1rem;
+    font-size: var(--text-callout);
   }
   .content-page {
     grid-template-columns: minmax(0, 1fr);
@@ -2485,7 +2515,7 @@ body {
     top: calc(1.125rem - 1.5px);
   }
   .stage-name {
-    font-size: 0.875rem;
+    font-size: var(--text-footnote);
   }
   .quiz-progress ol {
     gap: var(--space-2);
@@ -2494,7 +2524,7 @@ body {
     flex-direction: column;
     justify-content: center;
     gap: var(--space-2);
-    font-size: 0.875rem;
+    font-size: var(--text-footnote);
   }
   .quiz-progress a.is-complete::after {
     left: calc(50% - 0.1875rem);
@@ -2547,7 +2577,7 @@ body {
   }
   .game-facts .game-price,
   .game-facts .game-review-label {
-    font-size: 1.125rem;
+    font-size: var(--text-body);
   }
 }
 @media (forced-colors: active) {
@@ -2673,7 +2703,7 @@ body {
     padding: var(--space-3) var(--space-4);
     border-bottom: 0;
     border-inline-start: 3px solid transparent;
-    font-size: 1.125rem;
+    font-size: var(--text-body);
     text-align: start;
   }
   .site-header.has-menu nav a[aria-current] {
@@ -2702,7 +2732,7 @@ body {
 }
 .similar-games > h2 {
   margin-bottom: var(--space-6);
-  font-size: 1.5rem;
+  font-size: var(--text-title-2);
 }
 .similar-games-list {
   display: grid;
@@ -2749,15 +2779,15 @@ body {
 }
 .similar-copy h3 {
   margin-bottom: 0.125rem;
-  font-size: 1.0625rem;
+  font-size: var(--text-body);
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
 .similar-copy p {
   margin: 0;
   color: var(--muted);
-  font-size: 0.875rem;
-  line-height: 1.45;
+  font-size: var(--text-subhead);
+  line-height: 1.5;
 }
 /* The title link covers the whole card, so the artwork is clickable
    too, while screen readers hear one link: the game's name. */
@@ -2832,7 +2862,7 @@ body {
   }
   .results-toolbar #results-status {
     flex: 1 1 auto;
-    font-size: 0.875rem;
+    font-size: var(--text-callout);
   }
 }
 @media (max-width: 979px) {
@@ -2866,14 +2896,14 @@ body {
     grid-column: 2;
     grid-row: 1;
     margin-bottom: var(--space-2);
-    font-size: 1.125rem;
+    font-size: var(--text-headline);
     text-box: trim-both cap alphabetic;
   }
   .game-card .game-summary {
     grid-column: 2;
     grid-row: 2;
     margin: 0;
-    font-size: 0.875rem;
+    font-size: var(--text-subhead);
   }
   /* The Top pick card gets a third row: the summary runs on past the
      artwork's foot, and the badge sits in the space under the artwork
@@ -2897,19 +2927,6 @@ body {
   .game-card .game-reviews {
     margin: var(--space-2) 0 var(--space-3);
     padding-top: 0;
-  }
-  /* Stacked cards have no neighbour to line up with, so the rating
-     and count share one line again; the count never splits. */
-  .game-card .game-review-rating,
-  .game-card .game-review-total {
-    display: inline;
-  }
-  .game-card .game-review-total {
-    white-space: nowrap;
-  }
-  .game-card .game-review-total::before {
-    content: " · ";
-    content: " · " / "";
   }
 }
 

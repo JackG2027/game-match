@@ -776,7 +776,7 @@ function getMatchExplanation(game, answers) {
     const comparison =
       easiest > effortLevels.indexOf(answers.effort) ? "harder" : "easier";
 
-    misses.push(`it's ${comparison} than ${effortNames[answers.effort]}`);
+    misses.push(`it’s ${comparison} than ${effortNames[answers.effort]}`);
   }
 
   // Leave out any phrase the data has no wording for.
@@ -1228,8 +1228,8 @@ if (resultsList) {
       ? "Close matches"
       : "Full matches";
     document.querySelector("#results-group-note").textContent = isClose
-      ? "One answer doesn't fit. Each card says which."
-      : "Each fits all four of your answers.";
+      ? "One answer doesn’t fit. Each card says which."
+      : "Closest fits and best reviews come first.";
 
     resultsList.replaceChildren(
       ...set.games.map((game, index) => {
@@ -1316,9 +1316,9 @@ if (resultsList) {
 
     document.querySelector("#results-end-note").textContent = closeGames.length
       ? exactGames.length
-        ? `You've seen all ${plural(exactGames.length, "full match")} and ${plural(closeGames.length, "close match")}.`
-        : `You've seen all ${plural(closeGames.length, "close match")}.`
-      : `You've seen all ${exactGames.length} ${exactGames.length === 1 ? "game" : "games"} that fit your answers. None are one answer off, so there are no close matches.`;
+        ? `You’ve seen all ${plural(exactGames.length, "full match")} and ${plural(closeGames.length, "close match")}.`
+        : `You’ve seen all ${plural(closeGames.length, "close match")}.`
+      : `You’ve seen all ${exactGames.length} ${exactGames.length === 1 ? "game" : "games"} that fit your answers. None are one answer off, so there are no close matches.`;
 
     const vibeLinks = knownMoods
       .filter((mood) => mood !== quizAnswers.mood)
@@ -1716,7 +1716,7 @@ if (detailsContainer) {
       if (!game) {
         showMissingGame(
           "Game not found",
-          "This link doesn't match a game in the collection. It may be mistyped or out of date."
+          "This link doesn’t match a game in the collection. It may be mistyped or out of date."
         );
         return;
       }
