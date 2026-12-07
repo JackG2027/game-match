@@ -372,7 +372,8 @@ main:focus {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.icon path {
+.icon path,
+.icon circle {
   vector-effect: non-scaling-stroke;
 }
 .icon-chevron {
@@ -524,6 +525,7 @@ button:disabled {
 }
 .stage-path li {
   position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -554,6 +556,59 @@ button:disabled {
   font-size: var(--text-callout);
   font-weight: 700;
   overflow-wrap: anywhere;
+}
+/* The stages look like the quiz's progress bar, which is clickable,
+   so here they're a shortcut too: each one opens the quiz. The link
+   covers the whole stage, number and name, with a little slack. */
+.stage-link {
+  position: absolute;
+  inset: calc(-1 * var(--space-2));
+  border-radius: var(--radius-control);
+}
+/* Pointing at a stage charges the track up to it in the accent and
+   lights every stage on the way, the same fill the quiz shows as
+   stages are cleared, so it previews the route the quiz takes. */
+.stage-path::after {
+  content: "";
+  position: absolute;
+  top: calc(1.25rem - 1.5px);
+  left: 12.5%;
+  width: calc(25% * var(--stage-reach, 0));
+  height: 3px;
+  background: var(--accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .stage-path:has(li:nth-child(2):hover) {
+    --stage-reach: 1;
+  }
+  .stage-path:has(li:nth-child(3):hover) {
+    --stage-reach: 2;
+  }
+  .stage-path:has(li:nth-child(4):hover) {
+    --stage-reach: 3;
+  }
+  .stage-path:has(li:nth-child(2):hover) li:nth-child(-n + 2) .stage-node,
+  .stage-path:has(li:nth-child(3):hover) li:nth-child(-n + 3) .stage-node,
+  .stage-path:has(li:nth-child(4):hover) li:nth-child(-n + 4) .stage-node {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--background);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .stage-path::after {
+    transition: width 380ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .stage-path .stage-node {
+    transition:
+      background-color 200ms ease-out,
+      border-color 200ms ease-out,
+      color 200ms ease-out,
+      transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .stage-path li:hover .stage-node {
+    transform: scale(1.08);
+  }
 }
 .stage-map .primary-link {
   width: 100%;
@@ -773,6 +828,27 @@ button:disabled {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
+}
+/* Pressing Next with nothing picked: in place of the browser's bubble,
+   the answers take on their color (each vibe its own) and a line
+   underneath says what's missing, in the accent, bold, with an alert
+   icon centered on the words like the buttons' chevrons. */
+.quiz-question > .quiz-prompt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: none;
+  margin: var(--space-4) 0 0;
+  color: var(--accent);
+  font-size: var(--text-callout);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.quiz-question > .quiz-prompt[hidden] {
+  display: none;
+}
+.quiz-question.is-unanswered .quiz-option {
+  border-color: var(--option-colour);
 }
 /* ===== QUIZ CHOICES: ONE CARD STYLE FOR EVERY QUESTION ===== */
 /* --option-colour is the chosen mood colour (via --accent);
@@ -2081,6 +2157,37 @@ body {
 }
 
 /* ===== ONE PURPOSEFUL MOTION: QUESTION OPTIONS ===== */
+/* A short side-to-side shake, like a refused password: the answers
+   say "pick one of us" without a dialog. */
+@keyframes quiz-answers-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  45% {
+    transform: translateX(5px);
+  }
+  70% {
+    transform: translateX(-3px);
+  }
+}
+@keyframes quiz-prompt-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .quiz-question.is-unanswered .quiz-options {
+    animation: quiz-answers-nudge 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  }
+  .quiz-prompt:not([hidden]) {
+    animation: quiz-prompt-in 200ms ease-out;
+  }
+}
 @keyframes quiz-options-enter {
   from {
     opacity: 0;
@@ -2511,7 +2618,8 @@ body {
     width: 2.25rem;
     height: 2.25rem;
   }
-  .stage-path::before {
+  .stage-path::before,
+  .stage-path::after {
     top: calc(1.125rem - 1.5px);
   }
   .stage-name {
@@ -2591,6 +2699,10 @@ body {
   .stage-guide li:first-child .stage-node,
   .stage-guide li.is-reached .stage-node {
     border-color: Highlight;
+  }
+  .stage-path::after {
+    background: Highlight;
+    forced-color-adjust: none;
   }
   .next-steps li::before {
     background: CanvasText;
@@ -2745,9 +2857,9 @@ body {
 .similar-games-list > li {
   min-width: 0;
 }
-/* A lockup, like a row in an app store: artwork and text centred on
-   each other, so a card whose neighbour runs taller keeps even space
-   above and below instead of a gap at the bottom. The artwork sits
+/* A lockup, like a row in an app store: the title's capitals start
+   level with the top of the artwork, so the three titles share one
+   line however many lines each summary runs to. The artwork sits
    in a narrow inset whose corners are concentric with the card's
    (card radius minus the inset). The slim inset leaves the text
    more room, so titles and summaries wrap less. */
@@ -2756,7 +2868,7 @@ body {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  align-items: center;
+  align-items: start;
   column-gap: var(--space-4);
   height: 100%;
   padding: var(--similar-inset) var(--space-4) var(--similar-inset)
@@ -2778,10 +2890,11 @@ body {
   outline-offset: -1px;
 }
 .similar-copy h3 {
-  margin-bottom: 0.125rem;
+  margin-bottom: var(--space-2);
   font-size: var(--text-body);
   line-height: 1.3;
   overflow-wrap: anywhere;
+  text-box: trim-both cap alphabetic;
 }
 .similar-copy p {
   margin: 0;

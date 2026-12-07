@@ -98,22 +98,30 @@
         </div>
 
         <div class="stage-map">
+          <!-- Each stage is also a pointer shortcut into the quiz (it always
+               opens at Vibe, since each stage needs the one before). The
+               links are left out of the tab order and hidden from screen
+               readers, so "Find a game" stays the one link for them. -->
           <ol class="stage-path" aria-label="Quiz stages">
             <li>
               <span class="stage-node" aria-hidden="true">1</span>
               <span class="stage-name">Vibe</span>
+              <a class="stage-link" href="quiz.html" tabindex="-1" aria-hidden="true"></a>
             </li>
             <li>
               <span class="stage-node" aria-hidden="true">2</span>
               <span class="stage-name">Session</span>
+              <a class="stage-link" href="quiz.html" tabindex="-1" aria-hidden="true"></a>
             </li>
             <li>
               <span class="stage-node" aria-hidden="true">3</span>
               <span class="stage-name">Party</span>
+              <a class="stage-link" href="quiz.html" tabindex="-1" aria-hidden="true"></a>
             </li>
             <li>
               <span class="stage-node" aria-hidden="true">4</span>
               <span class="stage-name">Difficulty</span>
+              <a class="stage-link" href="quiz.html" tabindex="-1" aria-hidden="true"></a>
             </li>
           </ol>
 

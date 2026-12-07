@@ -513,13 +513,75 @@ if (quizForm) {
     }
   }
 
+  // ===== UNANSWERED QUESTION PROMPT =====
+  // In place of the browser's "Please select one of these options"
+  // bubble: a line under the answers, in the site's own type and
+  // accent, that names what's missing. It goes once an answer is
+  // picked.
+
+  const answerPrompts = {
+    mood: "Pick a vibe to continue.",
+    time: "Pick how long you can play to continue.",
+    company: "Pick who’s playing to continue.",
+    effort: "Pick a difficulty to see your games."
+  };
+
+  questions.forEach((question) => {
+    const name = question.querySelector('input[type="radio"]').name;
+    const prompt = document.createElement("p");
+
+    prompt.className = "quiz-prompt";
+    prompt.id = `${name}-prompt`;
+    prompt.setAttribute("role", "alert");
+    prompt.hidden = true;
+    prompt.innerHTML =
+      '<svg class="icon icon-alert" aria-hidden="true" viewBox="0 0 24 24">' +
+      '<circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.25M12 16.5v.01" />' +
+      "</svg>";
+    prompt.append(answerPrompts[name] || "Pick an answer to continue.");
+    question.querySelector(".quiz-options").after(prompt);
+  });
+
+  function showAnswerPrompt(question) {
+    const prompt = question.querySelector(".quiz-prompt");
+    const firstAnswer = question.querySelector('input[type="radio"]');
+
+    question.classList.remove("is-unanswered");
+    // Read layout so the nudge replays on a repeat press.
+    void question.offsetWidth;
+    question.classList.add("is-unanswered");
+    question.querySelectorAll('input[type="radio"]').forEach((input) => {
+      input.setAttribute("aria-invalid", "true");
+    });
+
+    prompt.hidden = false;
+    firstAnswer.focus({ preventScroll: true });
+    prompt.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  function clearAnswerPrompt(question) {
+    question.classList.remove("is-unanswered");
+    question.querySelector(".quiz-prompt").hidden = true;
+    question.querySelectorAll('input[type="radio"]').forEach((input) => {
+      input.removeAttribute("aria-invalid");
+    });
+  }
+
+  quizForm.addEventListener("change", (event) => {
+    const question = event.target.closest(".quiz-question");
+
+    if (question) {
+      clearAnswerPrompt(question);
+    }
+  });
+
   function nextQuestion(event) {
     const invalidInput =
       questions[currentQuestion].querySelector("input:invalid");
 
     if (invalidInput) {
       stopQuestionAnimation();
-      invalidInput.reportValidity();
+      showAnswerPrompt(questions[currentQuestion]);
       return;
     }
 
@@ -554,10 +616,7 @@ if (quizForm) {
     if (unansweredQuestion !== -1) {
       event.preventDefault();
       showQuestion(unansweredQuestion);
-
-      questions[unansweredQuestion]
-        .querySelector("input:invalid")
-        .reportValidity();
+      showAnswerPrompt(questions[unansweredQuestion]);
     }
   });
 
