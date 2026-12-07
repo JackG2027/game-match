@@ -1989,6 +1989,7 @@ if (detailsContainer) {
         ".gallery-arrow--previous"
       );
       const nextImageButton = content.querySelector(".gallery-arrow--next");
+      const galleryDots = content.querySelector(".gallery-dots");
 
       const galleryImages = [];
 
@@ -2036,12 +2037,6 @@ if (detailsContainer) {
 
         requestedImage = index;
         image.hidden = false;
-        // The strip's tiny copy, already downloaded, is plenty for the
-        // blurred fill behind the picture.
-        image.parentElement.style.setProperty(
-          "--stage-art",
-          `url("${getStripVersion(selectedImage)}")`
-        );
         image.alt = selectedImage.alt;
         galleryStatus.textContent = "";
 
@@ -2066,6 +2061,9 @@ if (detailsContainer) {
 
         thumbnails.querySelectorAll("button").forEach((button, buttonIndex) => {
           button.setAttribute("aria-pressed", String(buttonIndex === index));
+        });
+        galleryDots.querySelectorAll(".gallery-dot").forEach((dot, dotIndex) => {
+          dot.classList.toggle("is-current", dotIndex === index);
         });
 
         keepThumbnailInView(index);
@@ -2190,9 +2188,20 @@ if (detailsContainer) {
         button.append(thumbnail);
         item.append(button);
         thumbnails.append(item);
+
+        const dot = document.createElement("button");
+
+        dot.type = "button";
+        dot.className = "gallery-dot";
+        dot.tabIndex = -1;
+        dot.addEventListener("click", () => {
+          showImage(index);
+        });
+        galleryDots.append(dot);
       });
 
       thumbnails.hidden = galleryImages.length < 2;
+      galleryDots.hidden = galleryImages.length < 2;
       previousImageButton.hidden = galleryImages.length < 2;
       nextImageButton.hidden = galleryImages.length < 2;
 
