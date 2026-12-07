@@ -457,6 +457,19 @@ button:disabled {
 .details-back-link {
   text-decoration: none;
 }
+/* On the details page the way back is a real control, not a footnote:
+   full white and bold, so it is found at a glance, and still smaller
+   than the title. The words underline on hover. */
+.details-actions .details-back-link {
+  color: var(--text);
+  font-weight: 700;
+}
+.details-actions .details-back-link .control-label {
+  text-decoration: none;
+}
+.details-actions .details-back-link:hover .control-label {
+  text-decoration: underline;
+}
 .details-back-link .control-label,
 #quiz-home .control-label,
 .results-actions .secondary-link .control-label {
@@ -1261,8 +1274,8 @@ body {
     /* The grid sets its items to the top (align-items: start), which
        would leave this empty box with no height; it fills its rows. */
     align-self: stretch;
-    /* Flush with the gallery top and bottom, so the two columns share
-       one top edge and one bottom edge; the text is inset instead. */
+    /* Flush with the gallery top, so the two columns share one top
+       edge, and as tall as the text it holds; the text is inset. */
     margin: 0 calc(-1 * var(--space-6));
     border: 1px solid var(--glass-edge);
     border-radius: var(--radius-card);
@@ -1281,18 +1294,7 @@ body {
     padding-top: var(--space-6);
   }
   .game-details-layout > .game-info {
-    display: flex;
-    flex-direction: column;
-    align-self: stretch;
     padding-bottom: var(--space-6);
-  }
-  /* The button and its fine print sit on the panel's bottom edge, level
-     with the gallery's, when the text above runs shorter. */
-  .game-details-layout .game-facts {
-    margin-bottom: var(--space-8);
-  }
-  .game-details-layout .game-info .primary-link {
-    margin-top: auto;
   }
 }
 /* Browsers without frosted glass get solid panels instead. */
@@ -1781,13 +1783,17 @@ body {
 /* The gallery holds the left column; the description and the facts
    stack beside it. On narrow screens the description moves above the
    gallery, so a player learns what the game is before scrolling. */
+/* A spare last row takes whatever height the gallery has left over,
+   so the text rows (and the panel drawn behind them) end where the
+   text ends instead of stretching to the gallery's bottom edge. */
 .game-details-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto auto 1fr;
   grid-template-areas:
     "gallery about"
-    "gallery info";
+    "gallery info"
+    "gallery .";
   align-items: start;
   column-gap: var(--space-12);
   row-gap: var(--space-8);
@@ -1931,10 +1937,12 @@ body {
 .game-facts > div {
   min-width: 0;
 }
+/* Labels carry a tint of the vibe's color (the accent scripts.js sets
+   from the player's vibe), so the sheet belongs to the same page. */
 .game-facts dt {
   margin-bottom: var(--space-1);
-  color: var(--muted);
-  font-size: var(--text-subhead);
+  color: color-mix(in srgb, var(--accent) 60%, var(--muted));
+  font-size: var(--text-callout);
   line-height: 1.4;
 }
 .game-facts dd {
@@ -2753,6 +2761,10 @@ body {
     align-self: flex-start;
     margin-inline-start: 0;
   }
+  /* Full-width buttons on phones: easy thumb targets, one per row. */
+  .details-end-actions {
+    flex-direction: column;
+  }
   /* Keep the 2 × 2 sheet on phones: every value is short enough to
      wrap within half the width, and it saves two rows of scrolling. */
   .game-facts {
@@ -2923,6 +2935,19 @@ body {
    Three across where they fit, stacked below that. */
 .similar-games {
   margin-top: var(--space-16);
+}
+/* The end of the page offers the way back again (and Edit answers),
+   after a hairline, so nobody has to scroll up to leave. */
+.details-end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-12);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--rule);
+}
+.details-end-actions[hidden] {
+  display: none;
 }
 .similar-games > h2 {
   margin-bottom: var(--space-6);

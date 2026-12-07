@@ -1741,6 +1741,32 @@ if (detailsContainer) {
     backLabel.textContent = "Back to home";
   }
 
+  // The end of the page offers the same way back, and when the player
+  // came from their own results, a way to change the answers too (the
+  // same quiz link the results page gives).
+  const endActions = document.querySelector(".details-end-actions");
+  const endBackLink = document.querySelector("#back-to-results-end");
+  const editAnswersLink = document.querySelector("#details-edit-answers");
+
+  endBackLink.href = backLink.href;
+  endBackLink.querySelector(".control-label").textContent =
+    backLabel.textContent;
+
+  if (
+    !fromHome &&
+    detailsParams.get("surprise") !== "1" &&
+    detailsParams.get("mood")
+  ) {
+    const quizUrl = new URL("quiz.html", window.location.href);
+
+    quizUrl.search = detailsParams.toString();
+    ["show", "close", "exact", "set"].forEach((name) => {
+      quizUrl.searchParams.delete(name);
+    });
+    editAnswersLink.href = quizUrl.href;
+    editAnswersLink.hidden = false;
+  }
+
   // A link that leads to no game: a real heading, a plain reason, and
   // a way to find one.
   function showMissingGame(heading, message) {
@@ -2179,6 +2205,7 @@ if (detailsContainer) {
       }
       detailsStatus.textContent = "";
       document.title = `${game.name} | GameMatch`;
+      endActions.hidden = false;
 
       // The first screenshot, at the size the gallery frame already
       // downloads (so it costs nothing extra), becomes a soft wash of
