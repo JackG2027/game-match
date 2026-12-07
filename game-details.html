@@ -97,13 +97,6 @@
 
       <h1 class="game-title" id="game-details-title">Game details</h1>
 
-      <!-- The same fit the results card showed, so the reason this game
-           was picked stays with it. Hidden without quiz answers. -->
-      <p class="details-fit" id="details-fit" hidden>
-        <span class="game-match-score"></span>
-        <span class="details-fit-reason"></span>
-      </p>
-
       <p id="game-details-status" role="status"></p>
 
       <!-- Shown when the link doesn't lead to a game in the collection. -->
@@ -119,12 +112,45 @@
       <template id="game-details-template">
         <article class="game-details-content">
           <div class="game-details-layout">
-            <p class="game-description"></p>
+            <!-- What the game is, led by why it was picked: the same
+                 score and reason the results card showed. The fit line
+                 stays hidden without quiz answers. -->
+            <div class="game-about">
+              <p class="details-fit" hidden>
+                <span class="game-match-score"></span>
+                <span class="details-fit-reason"></span>
+              </p>
+
+              <p class="game-description"></p>
+            </div>
 
             <div class="game-gallery">
               <h2 class="visually-hidden">Screenshots</h2>
 
-              <img class="gallery-main-image" alt="" width="920" height="430" />
+              <!-- Previous and next step through the screenshots (they
+                   wrap around); arrow keys and a sideways swipe do too. -->
+              <div class="gallery-stage">
+                <img class="gallery-main-image" alt="" width="920" height="430" />
+
+                <button
+                  class="gallery-arrow gallery-arrow--previous"
+                  type="button"
+                  aria-label="Previous image"
+                  hidden
+                >
+                  <svg class="icon icon-chevron" aria-hidden="true" viewBox="0 0 12 24"><path d="M9 6 3 12l6 6" /></svg>
+                </button>
+                <button
+                  class="gallery-arrow gallery-arrow--next"
+                  type="button"
+                  aria-label="Next image"
+                  hidden
+                >
+                  <svg class="icon icon-chevron" aria-hidden="true" viewBox="0 0 12 24"><path d="m3 6 6 6-6 6" /></svg>
+                </button>
+              </div>
+
+              <p class="gallery-position visually-hidden" aria-live="polite"></p>
 
               <ul class="gallery-thumbnails"></ul>
               <p class="gallery-credit">
@@ -138,17 +164,9 @@
             <div class="game-info">
               <h2 class="visually-hidden">Game facts</h2>
 
+              <!-- What a player weighs first (price, reviews) leads in
+                   bold; what the game is (genres, developer) follows. -->
               <dl class="game-facts">
-                <div class="game-genre-row">
-                  <dt>Genres</dt>
-                  <dd class="game-genres"></dd>
-                </div>
-
-                <div class="game-developer-row">
-                  <dt>Developer</dt>
-                  <dd class="game-developers"></dd>
-                </div>
-
                 <!-- Under the price, for paid games: the lowest price on
                      record across major PC stores, which Steam's own
                      page does not show. -->
@@ -163,16 +181,26 @@
                   <dd class="game-review-label"></dd>
                   <dd class="game-review-count"></dd>
                 </div>
-              </dl>
 
-              <!-- One line dates the price and reviews together, so the
-                   snapshot is stated once instead of under each fact. -->
-              <p class="game-snapshot"></p>
+                <div class="game-genre-row">
+                  <dt>Genres</dt>
+                  <dd class="game-genres"></dd>
+                </div>
+
+                <div class="game-developer-row">
+                  <dt>Developer</dt>
+                  <dd class="game-developers"></dd>
+                </div>
+              </dl>
 
               <a class="primary-link game-steam-link">
                 <span class="control-label">View on Steam</span>
                 <svg class="icon icon-external" aria-hidden="true" viewBox="2 2 20 20"><path d="M7 17 17 7M8.5 7H17v8.5" /></svg>
               </a>
+
+              <!-- Fine print: one line dates the price and reviews
+                   together and names the sources, under the button. -->
+              <p class="game-snapshot"></p>
             </div>
           </div>
         </article>

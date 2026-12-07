@@ -1792,7 +1792,7 @@ if (detailsContainer) {
         mood: detailsParams.get("mood"),
         effort: detailsParams.get("effort")
       };
-      const detailsFit = document.querySelector("#details-fit");
+      const detailsFit = content.querySelector(".details-fit");
       const canExplainFit =
         Object.values(answers).every(Boolean) &&
         game.mood.includes(answers.mood) &&
@@ -1954,9 +1954,15 @@ if (detailsContainer) {
         }
       }
 
+      const gallery = content.querySelector(".game-gallery");
       const image = content.querySelector(".gallery-main-image");
       const thumbnails = content.querySelector(".gallery-thumbnails");
       const galleryStatus = content.querySelector(".gallery-status");
+      const galleryPosition = content.querySelector(".gallery-position");
+      const previousImageButton = content.querySelector(
+        ".gallery-arrow--previous"
+      );
+      const nextImageButton = content.querySelector(".gallery-arrow--next");
 
       const galleryImages = [];
 
@@ -2029,7 +2035,101 @@ if (detailsContainer) {
         thumbnails.querySelectorAll("button").forEach((button, buttonIndex) => {
           button.setAttribute("aria-pressed", String(buttonIndex === index));
         });
+
+        keepThumbnailInView(index);
       }
+
+      // On narrow screens the strip scrolls sideways: bring the current
+      // thumbnail into it without scrolling the page itself.
+      function keepThumbnailInView(index) {
+        const button = thumbnails.querySelectorAll("button")[index];
+
+        if (!button || thumbnails.hidden) {
+          return;
+        }
+
+        const strip = thumbnails.getBoundingClientRect();
+        const thumb = button.getBoundingClientRect();
+
+        if (thumb.left < strip.left || thumb.right > strip.right) {
+          thumbnails.scrollBy({
+            left: thumb.left - strip.left - (strip.width - thumb.width) / 2,
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? "auto"
+              : "smooth"
+          });
+        }
+      }
+
+      // Previous and next wrap around, so neither is ever a dead end.
+      function stepImage(direction, from = requestedImage) {
+        const count = galleryImages.length;
+        const index = (from + direction + count) % count;
+
+        showImage(index);
+        galleryPosition.textContent =
+          `Image ${index + 1} of ${count}: ${galleryImages[index].alt}`;
+
+        return index;
+      }
+
+      previousImageButton.addEventListener("click", () => stepImage(-1));
+      nextImageButton.addEventListener("click", () => stepImage(1));
+
+      // Left and right arrow keys step through the images while focus is
+      // on the arrows or the thumbnails; on a thumbnail, focus follows.
+      gallery.addEventListener("keydown", (event) => {
+        if (
+          galleryImages.length < 2 ||
+          (event.key !== "ArrowLeft" && event.key !== "ArrowRight") ||
+          !event.target.closest(".gallery-arrow, .gallery-thumbnail")
+        ) {
+          return;
+        }
+
+        event.preventDefault();
+        const thumbnailButtons = [...thumbnails.querySelectorAll("button")];
+        const focusedThumbnail = thumbnailButtons.indexOf(
+          event.target.closest(".gallery-thumbnail")
+        );
+        const index = stepImage(
+          event.key === "ArrowLeft" ? -1 : 1,
+          focusedThumbnail === -1 ? requestedImage : focusedThumbnail
+        );
+
+        if (focusedThumbnail !== -1) {
+          thumbnailButtons[index].focus();
+        }
+      });
+
+      // A sideways swipe on the image does the same on touch screens.
+      // Vertical drags still scroll the page (touch-action: pan-y).
+      let swipeStart = null;
+
+      image.addEventListener("pointerdown", (event) => {
+        swipeStart =
+          event.pointerType === "touch"
+            ? { x: event.clientX, y: event.clientY }
+            : null;
+      });
+
+      image.addEventListener("pointerup", (event) => {
+        if (!swipeStart || galleryImages.length < 2) {
+          return;
+        }
+
+        const deltaX = event.clientX - swipeStart.x;
+        const deltaY = event.clientY - swipeStart.y;
+        swipeStart = null;
+
+        if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+          stepImage(deltaX < 0 ? 1 : -1);
+        }
+      });
+
+      image.addEventListener("pointercancel", () => {
+        swipeStart = null;
+      });
 
       image.addEventListener("error", () => {
         image.hidden = true;
@@ -2061,6 +2161,8 @@ if (detailsContainer) {
       });
 
       thumbnails.hidden = galleryImages.length < 2;
+      previousImageButton.hidden = galleryImages.length < 2;
+      nextImageButton.hidden = galleryImages.length < 2;
 
       const steamLink = content.querySelector(".game-steam-link");
       steamLink.href = game.steamUrl;

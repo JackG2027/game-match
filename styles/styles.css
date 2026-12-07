@@ -1277,11 +1277,22 @@ body {
     padding-top: 0;
     border-top: 0;
   }
-  .game-details-layout > .game-description {
+  .game-details-layout > .game-about {
     padding-top: var(--space-6);
   }
   .game-details-layout > .game-info {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
     padding-bottom: var(--space-6);
+  }
+  /* The button and its fine print sit on the panel's bottom edge, level
+     with the gallery's, when the text above runs shorter. */
+  .game-details-layout .game-facts {
+    margin-bottom: var(--space-8);
+  }
+  .game-details-layout .game-info .primary-link {
+    margin-top: auto;
   }
 }
 /* Browsers without frosted glass get solid panels instead. */
@@ -1301,11 +1312,6 @@ body {
   .quiz-option {
     --glass-fill: var(--surface);
     --glass-blur: none;
-  }
-  .details-fit {
-    background: var(--surface);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
 }
 /* High-contrast mode uses the system's own colors, so the art goes. */
@@ -1533,10 +1539,17 @@ body {
   font-size: var(--text-callout);
   line-height: 1.5;
 }
+/* The score sits on the reason's first line the way the icons sit on
+   their labels: centred on it, not on its baseline. Baseline alignment
+   let the 24px score climb about 6px above the 16px capitals beside
+   it. Giving the score the same line height as the reason and
+   aligning the tops centres both line boxes, and with this font that
+   lines up the middles of the capitals to within half a pixel. */
 .game-match {
+  --match-line: calc(var(--text-callout) * 1.5);
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: flex-start;
   gap: var(--space-3);
   width: 100%;
   margin-bottom: var(--space-6);
@@ -1550,7 +1563,7 @@ body {
   color: var(--accent);
   font-size: var(--text-title-3);
   font-weight: 700;
-  line-height: 1;
+  line-height: var(--match-line);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -1734,36 +1747,27 @@ body {
   font-size: 4rem;
   overflow-wrap: anywhere;
 }
-/* The fit line from the results card, tucked under the title. */
-.game-details-page > .game-title:has(+ .details-fit:not([hidden])) {
-  margin-bottom: var(--space-3);
-}
-/* The fit line sits on the art, so it gets a small frosted pill like
-   the facts panel: the vibe-colored score stays clear on any picture. */
+/* The fit from the results card leads the panel: the same score and
+   reason, then a hairline before the description, so the reason the
+   game was picked sits with the facts instead of over the gallery. */
 .details-fit {
+  --match-line: calc(var(--text-body) * 1.6);
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-1) var(--space-3);
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 0 var(--space-8);
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid
-    color-mix(in srgb, var(--accent) 25%, rgb(255 255 255 / 0.08));
-  /* Half its one-line height: a capsule on one line, rounded corners
-     when it wraps on a phone. */
-  border-radius: 1.375rem;
-  background: color-mix(in srgb, var(--background) 70%, transparent);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  align-items: flex-start;
+  gap: var(--space-3);
+  max-width: none;
+  margin: 0 0 var(--space-6);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--rule);
   font-size: var(--text-body);
+  line-height: var(--match-line);
 }
 .details-fit .game-match-score {
   font-size: var(--text-title-3);
 }
+/* When it wraps, the reason hangs beside the score, as on the cards. */
 .details-fit-reason {
-  flex: 0 1 auto;
+  flex: 1 1 10rem;
   min-width: 0;
 }
 #game-details-status {
@@ -1788,8 +1792,9 @@ body {
   column-gap: var(--space-12);
   row-gap: var(--space-8);
 }
-.game-details-layout > .game-description {
+.game-details-layout > .game-about {
   grid-area: about;
+  min-width: 0;
 }
 .game-gallery {
   grid-area: gallery;
@@ -1813,6 +1818,49 @@ body {
   border-radius: 0.75rem;
   object-fit: contain;
   background: var(--surface);
+}
+/* Previous and next sit on the image's edges as small frosted circles,
+   like a photo viewer's: always there (touch screens have no hover),
+   quiet enough not to cover the picture, 44px to tap. The chevrons are
+   the same icons as the buttons, centred in the circle. */
+.gallery-stage {
+  position: relative;
+}
+.gallery-main-image {
+  touch-action: pan-y;
+}
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--background) 55%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+  box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 0.35);
+  color: var(--text);
+  font-size: 1rem;
+  translate: 0 -50%;
+}
+.gallery-arrow[hidden],
+.gallery-main-image[hidden] ~ .gallery-arrow {
+  display: none;
+}
+.gallery-arrow--previous {
+  left: var(--space-3);
+}
+.gallery-arrow--next {
+  right: var(--space-3);
+}
+.gallery-arrow:hover {
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  background: color-mix(in srgb, var(--background) 80%, transparent);
+  color: var(--accent);
 }
 .gallery-thumbnails {
   display: grid;
@@ -1859,17 +1907,22 @@ body {
 .gallery-status:empty {
   margin: 0;
 }
-.game-details-layout > .game-description {
+.game-about .game-description {
   max-width: 65ch;
   margin: 0;
   font-size: var(--text-body);
   line-height: 1.65;
 }
-/* A 2 × 2 sheet: what the game is (genres, developer) on top, and what
-   a player weighs before buying (price, reviews) below, set larger. */
+/* A 2 × 2 sheet read like a store's info list: a plain grey label,
+   then the value in full white. Price and reviews come first and in
+   bold, since they are what a player weighs; genres and developer
+   follow at body size, easy to read without competing. */
+/* Two columns wherever each is wide enough for "Overwhelmingly" in
+   bold (about 10.5rem); a narrow tablet panel stacks them instead of
+   breaking the word. */
 .game-facts {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(10.5rem, 100%), 1fr));
   gap: var(--space-6);
   margin: 0;
   padding-top: var(--space-6);
@@ -1878,22 +1931,16 @@ body {
 .game-facts > div {
   min-width: 0;
 }
-/* Labels read as small, tracked capitals tinted with the vibe, so the
-   eye finds "Steam price" or "Developer" at a glance and lands on the
-   value beneath. Tinted, not full accent: the accent itself stays for
-   the fit score and the buttons. */
 .game-facts dt {
-  margin-bottom: var(--space-2);
-  color: color-mix(in srgb, var(--accent) 60%, var(--muted));
-  font-size: var(--text-footnote);
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  margin-bottom: var(--space-1);
+  color: var(--muted);
+  font-size: var(--text-subhead);
   line-height: 1.4;
-  text-transform: uppercase;
 }
 .game-facts dd {
   margin: 0;
-  font-size: var(--text-callout);
+  font-size: var(--text-body);
+  line-height: 1.4;
   overflow-wrap: break-word;
 }
 .game-facts .game-price,
@@ -1907,7 +1954,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 /* The all-time low and the review count sit under their headline
-   value as small muted notes. */
+   value as muted notes. */
 .game-facts .game-lowest-note,
 .game-facts .game-review-count {
   margin-top: var(--space-1);
@@ -1915,14 +1962,28 @@ body {
   font-size: var(--text-subhead);
   font-variant-numeric: tabular-nums;
 }
-.game-snapshot {
-  margin: var(--space-6) 0 var(--space-8);
-  color: var(--muted);
+/* Where the data came from is fine print: under the button, smallest
+   size, and a step quieter than the muted notes above (still about
+   5.8:1, so it stays readable). The gallery credit matches. */
+.game-snapshot,
+.gallery-credit {
+  --fine-print: color-mix(in srgb, var(--muted) 70%, var(--background));
+  color: var(--fine-print);
   font-size: var(--text-footnote);
   line-height: 1.5;
 }
+.game-snapshot {
+  margin: var(--space-4) 0 0;
+}
+.game-snapshot a {
+  color: inherit;
+}
+.game-snapshot a:hover {
+  color: var(--muted);
+}
 .game-info .primary-link {
   width: 100%;
+  margin-top: var(--space-8);
 }
 
 /* ===== READ PAGES: SHARED INTRODUCTION AND SECTION RHYTHM ===== */
@@ -2262,6 +2323,16 @@ body {
       background-color 160ms ease,
       border-color 160ms ease;
   }
+  .gallery-arrow {
+    transition:
+      color 160ms ease,
+      background-color 160ms ease,
+      border-color 160ms ease,
+      scale 120ms ease-out;
+  }
+  .gallery-arrow:active {
+    scale: 0.92;
+  }
   /* Doherty threshold: every piece of feedback from a pick, the
      fade, the lock-in, and the bar fill with its tick, finishes
      within 400ms, so the quiz keeps pace with the player.
@@ -2592,7 +2663,11 @@ body {
   .gallery-thumbnails {
     grid-auto-columns: 5rem;
   }
-  .game-details-layout > .game-description {
+  .game-about .game-description {
+    font-size: var(--text-callout);
+  }
+  .details-fit {
+    --match-line: calc(var(--text-callout) * 1.5);
     font-size: var(--text-callout);
   }
   .content-page {
@@ -2683,6 +2758,9 @@ body {
   .game-facts {
     column-gap: var(--space-4);
   }
+  .game-facts dd {
+    font-size: var(--text-callout);
+  }
   .game-facts .game-price,
   .game-facts .game-review-label {
     font-size: var(--text-body);
@@ -2732,6 +2810,10 @@ body {
   .quiz-option:has(input:checked),
   .gallery-thumbnail[aria-pressed="true"] {
     outline: 2px solid Highlight;
+  }
+  .gallery-arrow {
+    border-color: ButtonText;
+    background: ButtonFace;
   }
   .quiz-progress a[aria-current="step"] {
     outline: 1px solid Highlight;
