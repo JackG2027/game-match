@@ -1973,8 +1973,11 @@ body {
     opacity: 0.8;
   }
 }
+/* As specific as the picture-hover rule above, so keyboard focus still
+   shows the arrow at full strength while the pointer rests on the
+   picture. */
 .gallery-stage .gallery-arrow:hover,
-.gallery-arrow:focus-visible {
+.gallery-stage .gallery-arrow:focus-visible {
   opacity: 1;
 }
 .gallery-thumbnails {
@@ -2942,6 +2945,10 @@ body {
   .gallery-arrow {
     border-color: ButtonText;
     background: ButtonFace;
+  }
+  /* Always full strength in high contrast, hover or not. */
+  .gallery-stage .gallery-arrow,
+  .gallery-stage:hover .gallery-arrow {
     opacity: 1;
   }
   .gallery-dot::before {
