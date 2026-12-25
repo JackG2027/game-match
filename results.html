@@ -124,8 +124,16 @@
       <div class="results-toolbar">
         <p id="results-status" role="status"></p>
 
-        <!-- Shown only when the picks are random. -->
         <div class="results-filters" hidden>
+            <label for="budget">Budget (USD)</label>
+            <select id="budget" autocomplete="off">
+              <option value="">Any price</option>
+              <option value="0">Free only</option>
+              <option value="10">Up to $10</option>
+              <option value="20">Up to $20</option>
+              <option value="30">Up to $30</option>
+              <option value="40">Up to $40</option>
+            </select>
           <button
             class="secondary-button"
             id="shuffle-picks"
@@ -215,6 +223,7 @@
                 <p class="game-match-reason"></p>
               </div>
               <p class="game-tags game-reviews">
+                <span class="card-price"></span>
                 <span class="game-review-rating"></span>
                 <span class="game-review-total"></span>
               </p>

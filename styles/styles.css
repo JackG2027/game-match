@@ -1526,6 +1526,37 @@ body {
 .results-toolbar #results-status {
   flex: 1 1 16rem;
 }
+.results-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-callout);
+  font-weight: 700;
+}
+#budget {
+  min-height: 3rem;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+#budget:hover,
+#budget:has(option:checked:not([value=""])) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.card-price {
+  display: block;
+  margin-bottom: var(--space-2);
+}
+.card-price strong {
+  color: var(--accent);
+  font-size: var(--text-body);
+}
 /* A set is always three picks, so the grid is three columns wherever
    they fit at a readable width; below that, the compact cards stack
    (see COMPACT RESULTS), so a set never leaves one card on its own. */
@@ -1591,6 +1622,9 @@ body {
   overflow: hidden;
   border-radius: var(--radius-card);
   background: var(--surface);
+}
+:root[data-theme="light"] :is(.game-card, .similar-card, .home-preview-card img) {
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--surface));
 }
 /* The first card of the first set is the best fit of all: a ring in
    the vibe color and a "Top pick" badge on its cover art. */
@@ -3317,11 +3351,11 @@ body {
    full-width card filled most of the screen, so only one pick was in
    view at a time. Here the artwork sits beside the title, as in the
    homepage collection, so the three picks stack and can be compared
-   with little scrolling. On phones the count and the 4/4 switch also
-   share one row. */
+   with little scrolling. */
 @media (max-width: 600px) {
   .results-toolbar {
-    flex-wrap: nowrap;
+    flex-direction: column;
+    align-items: flex-start;
     gap: var(--space-4);
     margin-bottom: var(--space-4);
   }

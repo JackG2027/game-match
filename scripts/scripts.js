@@ -413,6 +413,35 @@ if (journeySteps.length > 0) {
 
 // ===== QUIZ NAVIGATION =====
 
+// Budgets are inclusive US dollar limits. Missing prices only qualify
+// when the player has left the price unrestricted.
+const requestedBudget = new URLSearchParams(window.location.search).get("budget");
+let budget = ["0", "10", "20", "30", "40"].includes(requestedBudget)
+  ? requestedBudget
+  : "";
+
+function hasUSPrice(game) {
+  return typeof game.isFree === "boolean" &&
+    Number.isInteger(game.priceCents) &&
+    game.priceCents >= 0 &&
+    game.priceCurrency === "USD" &&
+    game.priceCountry === "US" &&
+    typeof game.priceCheckedAt === "string" &&
+    game.priceCheckedAt !== "";
+}
+
+function fitsBudget(game) {
+  if (!budget) return true;
+  if (!hasUSPrice(game)) return false;
+  return budget === "0" ? game.isFree : game.priceCents <= Number(budget) * 100;
+}
+
+const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+
+function formatPrice(game) {
+  return game.isFree ? "Free to play" : usd.format(game.priceCents / 100);
+}
+
 const quizForm = document.querySelector("#game-quiz");
 
 if (quizForm) {
@@ -519,6 +548,13 @@ if (quizForm) {
       }, 0);
     }, { once: true });
   } else {
+    if (budget) {
+      const limit = document.createElement("input");
+      limit.type = "hidden";
+      limit.name = "budget";
+      limit.value = budget;
+      quizForm.append(limit);
+    }
     quizForm.querySelectorAll('input[type="radio"]').forEach((input) => {
       const savedValue = savedAnswers.get(input.name);
 
@@ -987,6 +1023,9 @@ if (resultsList) {
 
   const resultsStatus = document.querySelector("#results-status");
   const cardTemplate = document.querySelector("#game-card-template");
+  const budgetSelect = document.querySelector("#budget");
+  const filters = document.querySelector(".results-filters");
+  budgetSelect.value = budget;
 
   // Picks come in sets of three: every game that fits all four answers
   // first, then the close matches (one answer off). A set never mixes
@@ -1239,6 +1278,15 @@ if (resultsList) {
         getMatchExplanation(game, quizAnswers);
     }
 
+    const price = card.querySelector(".card-price");
+    if (hasUSPrice(game)) {
+      const amount = document.createElement("strong");
+      amount.textContent = formatPrice(game);
+      price.append(amount, ` · US price checked ${game.priceCheckedAt}`);
+    } else {
+      price.textContent = "Check price on Steam";
+    }
+
     // Rating and count on their own lines, so every card's review
     // rows line up instead of wrapping at different words.
     card.querySelector(".game-review-rating").textContent = game.reviewLabel;
@@ -1326,8 +1374,10 @@ if (resultsList) {
       setNavigation.hidden = true;
       endOfResults.hidden = true;
       resultsList.replaceChildren();
-      resultsStatus.textContent =
-        "No suitable games found in our current collection. Try changing your answers.";
+      resultsStatus.textContent = budget
+        ? "No matches within this budget. Raise the limit or choose Any price."
+        : "No suitable games found in our current collection. Try changing your answers.";
+      updateResultsUrl();
       return;
     }
 
@@ -1408,7 +1458,7 @@ if (resultsList) {
 
         const enoughReviews = game.reviewCount >= 5000;
 
-        return moodMatches && companyMatches && enoughReviews;
+        return moodMatches && companyMatches && enoughReviews && fitsBudget(game);
       })
       .sort(compareMatches);
 
@@ -1464,6 +1514,19 @@ if (resultsList) {
     document.querySelector("#results-end-vibes").hidden = !vibeLinks.length;
   }
 
+  function refreshMatches() {
+    ({ exact: exactGames, close: closeGames } = findMatches(quizAnswers));
+
+    resultSets = [
+      ...toSets(exactGames, "exact"),
+      ...toSets(closeGames, "close")
+    ];
+    currentSet = Math.max(1, Math.min(currentSet, resultSets.length));
+    fillEndOfResults();
+    showSet();
+    holdGridHeight();
+  }
+
   async function loadGames() {
     if (
       !quizAnswers.time ||
@@ -1512,16 +1575,8 @@ if (resultsList) {
     try {
       await getGames();
 
-      ({ exact: exactGames, close: closeGames } = findMatches(quizAnswers));
-
-      resultSets = [
-        ...toSets(exactGames, "exact"),
-        ...toSets(closeGames, "close")
-      ];
-      currentSet = Math.max(1, Math.min(currentSet, resultSets.length));
-      fillEndOfResults();
-      showSet();
-      holdGridHeight();
+      filters.hidden = false;
+      refreshMatches();
       // Measure again once the web fonts are in: they set the wrapping.
       document.fonts?.ready.then(holdGridHeight);
     } catch (error) {
@@ -1559,8 +1614,12 @@ if (resultsList) {
 
     try {
       const pool = (await getGames()).filter((game) => {
-        return game.reviewCount >= 5000;
+        return game.reviewCount >= 5000 && fitsBudget(game);
       });
+      filters.hidden = false;
+      shuffleButton.disabled = pool.length <= picksPerSurprise;
+      document.querySelector("#results-title").textContent =
+        pool.length >= picksPerSurprise ? "Three random games to try" : "Surprise picks";
 
       const savedIds = (quizParams.get("picks") || "")
         .split(",")
@@ -1588,6 +1647,11 @@ if (resultsList) {
       resultsList.replaceChildren(
         ...picks.map((game, index) => buildCard(game, index))
       );
+
+      if (!picks.length) {
+        resultsStatus.textContent = "No games within this budget. Try a higher limit.";
+        return;
+      }
 
       const topPickArt = getBackdropArt(picks[0]);
 
@@ -1618,13 +1682,36 @@ if (resultsList) {
 
   // ===== RESULTS CONTROLS =====
 
+  budgetSelect.addEventListener("change", () => {
+    budget = budgetSelect.value;
+    currentSet = 1;
+    quizParams.delete("set");
+    if (budget) {
+      quizParams.set("budget", budget);
+    } else {
+      quizParams.delete("budget");
+    }
+
+    const url = new URL(window.location.href);
+    url.search = quizParams.toString();
+    window.history.replaceState(null, "", url.href);
+    if (isSurprise) {
+      showSurprise(true);
+    } else {
+      const editUrl = new URL(backToQuiz.href);
+      editUrl.search = url.search;
+      backToQuiz.href = editUrl.href;
+      refreshMatches();
+    }
+  });
+
   if (isSurprise) {
     document.querySelector("#results-title").textContent =
       "Three random games to try";
     document.title = "Surprise picks | GameMatch";
     document.querySelector(".results-reset-link").hidden = true;
     shuffleButton.hidden = false;
-    shuffleButton.closest(".results-filters").hidden = false;
+
 
     // Focus stays on the button so a keyboard player can keep
     // shuffling; the status line announces the new names.
@@ -1682,7 +1769,7 @@ function findSimilarGames(game, games, answers, count = 3) {
   }
 
   const others = games.filter((other) => {
-    return other.id !== game.id && other.reviewCount >= 5000;
+    return other.id !== game.id && other.reviewCount >= 5000 && fitsBudget(other);
   });
 
   const fitsAnswers = (other) =>
@@ -1926,25 +2013,8 @@ if (detailsContainer) {
 
       const priceValue = content.querySelector(".game-price");
 
-      const hasPrice =
-        typeof game.isFree === "boolean" &&
-        Number.isInteger(game.priceCents) &&
-        game.priceCents >= 0 &&
-        game.priceCurrency === "USD" &&
-        game.priceCountry === "US" &&
-        typeof game.priceCheckedAt === "string" &&
-        game.priceCheckedAt !== "";
-
-      if (hasPrice) {
-        priceValue.textContent = game.isFree
-          ? "Free to play"
-          : new Intl.NumberFormat("en-US", {
-            style: "currency",
-            currency: "USD"
-          }).format(game.priceCents / 100);
-      } else {
-        priceValue.textContent = "Check price on Steam";
-      }
+      const hasPrice = hasUSPrice(game);
+      priceValue.textContent = hasPrice ? formatPrice(game) : "Check price on Steam";
 
       content.querySelector(".game-review-label").textContent =
         game.reviewLabel;
