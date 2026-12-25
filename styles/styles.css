@@ -92,6 +92,28 @@
   --icon-stroke-bold: 0.125em;
   --icon-stroke-regular: 0.085em;
 }
+/* Deeper shades of the same five hues stay legible on pale surfaces.
+   The mood rules below still choose the active accent in either mode. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #f4f7fc;
+  --surface: #ffffff;
+  --text: #0f1a33;
+  --muted: #374762;
+  --border: #657691;
+  --rule-base: #c8d2e2;
+  --accent: #885400;
+  --relaxing: #006442;
+  --energetic: #a33700;
+  --immersive: #214bb2;
+  --competitive: #7133a4;
+  --glass-fill: rgb(255 255 255 / 0.76);
+  --glass-edge: color-mix(in srgb, var(--accent) 18%, var(--rule-base));
+  --glass-shadow: 0 1rem 2rem -1.25rem rgb(15 26 51 / 0.2);
+  --lift-shadow: 0 1rem 2rem -0.75rem rgb(15 26 51 / 0.24);
+  --answer-opacity: 0.85;
+  --fine-print: var(--muted);
+}
 /* Each vibe also has its own way of moving. The cards deal in, lift
    and settle in the vibe's character: amber rises smoothly, Relaxing
    drifts up and bobs gently into place like something floating,
@@ -262,6 +284,42 @@ main:focus {
 }
 .intro-mark {
   margin-inline-start: 0.06em;
+}
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text);
+  font-size: var(--text-callout);
+  font-weight: 700;
+}
+.theme-toggle:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+.theme-toggle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--accent);
+}
+.theme-toggle .moon,
+:root[data-theme="light"] .theme-toggle svg > :not(.moon) {
+  display: none;
+}
+:root[data-theme="light"] .theme-toggle .moon {
+  display: block;
 }
 .site-header nav ul {
   display: flex;
@@ -940,14 +998,14 @@ button:disabled {
 .quiz-options:has(input:checked)
   .quiz-option:not(:has(input:checked))
   .option-name {
-  opacity: 0.66;
+  opacity: var(--answer-opacity, 0.66);
   filter: saturate(0.3);
 }
 /* The muted description fades with its name and stays at 4.5:1. */
 .quiz-options:has(input:checked)
   .quiz-option:not(:has(input:checked))
   .option-note {
-  opacity: 0.66;
+  opacity: var(--answer-opacity, 0.66);
 }
 .quiz-options:has(input:checked)
   .quiz-option:not(:has(input:checked))
@@ -1108,6 +1166,14 @@ body {
 .game-details-page .page-backdrop {
   --backdrop-height: 48rem;
   --backdrop-strength: 0.8;
+}
+/* Let the light canvas show through even the darkest screenshots. */
+:root[data-theme="light"] .page-backdrop {
+  --backdrop-strength: 0.28;
+  --backdrop-filter: blur(12px) saturate(1.2);
+}
+:root[data-theme="light"] :is(.home-page, .content-page) .page-backdrop {
+  --backdrop-filter: blur(3px) saturate(1.3);
 }
 /* The stack holds the dimming (blur, darkening, strength) once, for
    whatever art is inside it. A short, front-loaded fade: most of the
@@ -2087,8 +2153,7 @@ body {
    5.8:1, so it stays readable). The gallery credit matches. */
 .game-snapshot,
 .gallery-credit {
-  --fine-print: color-mix(in srgb, var(--muted) 70%, var(--background));
-  color: var(--fine-print);
+  color: var(--fine-print, color-mix(in srgb, var(--muted) 70%, var(--background)));
   font-size: var(--text-footnote);
   line-height: 1.5;
 }
@@ -2643,8 +2708,10 @@ body {
   .site-header nav {
     width: 100%;
     min-width: 0;
+    gap: var(--space-2);
   }
   .site-header nav ul {
+    flex: 1;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 3.5rem), 1fr));
     gap: var(--space-2);
@@ -2987,6 +3054,13 @@ body {
   }
   .site-header.has-menu nav {
     width: auto;
+  }
+  .theme-toggle {
+    order: -1;
+    padding: 0;
+  }
+  .theme-toggle span {
+    display: none;
   }
   .site-header.has-menu .nav-toggle {
     display: inline-flex;

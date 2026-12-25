@@ -225,16 +225,55 @@ function updateTabIcon() {
     return;
   }
 
-  const accent = getComputedStyle(document.documentElement)
-    .getPropertyValue("--accent")
-    .trim();
+  const colors = getComputedStyle(document.documentElement);
+  const accent = colors.getPropertyValue("--accent").trim();
+  const background = colors.getPropertyValue("--background").trim();
 
   const icon =
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">' +
-    '<rect width="32" height="32" rx="7" fill="#0f1a33"/>' +
+    `<rect width="32" height="32" rx="7" fill="${background}"/>` +
     `<circle cx="16" cy="16" r="8" fill="${accent}"/></svg>`;
 
   tabIcon.href = `data:image/svg+xml,${encodeURIComponent(icon)}`;
+}
+
+// Appearance persists across visits, independently of the current quiz.
+const themeToggle = document.querySelector(".theme-toggle");
+const themeStorageKey = "gamematch-theme";
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const nextMode = theme === "light" ? "Dark" : "Light";
+  themeToggle.querySelector("span").textContent = nextMode;
+  themeToggle.title = `Switch to ${nextMode.toLowerCase()} mode`;
+  themeToggle.setAttribute("aria-label", themeToggle.title);
+  updateTabIcon();
+}
+
+function restoreTheme() {
+  try {
+    const savedTheme = localStorage.getItem(themeStorageKey);
+    setTheme(savedTheme === "light" ? "light" : "dark");
+  } catch {
+    // Keep the current page's theme when storage is unavailable.
+  }
+}
+
+if (themeToggle) {
+  restoreTheme();
+  themeToggle.hidden = false;
+  themeToggle.addEventListener("click", () => {
+    const theme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    setTheme(theme);
+    try {
+      localStorage.setItem(themeStorageKey, theme);
+    } catch {
+      // The switch still works on this page.
+    }
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) restoreTheme();
+  });
 }
 
 function showMood(mood) {
