@@ -259,18 +259,31 @@ function restoreTheme() {
   }
 }
 
+function toggleTheme() {
+  const root = document.documentElement;
+  const theme = root.dataset.theme === "light" ? "dark" : "light";
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (document.startViewTransition && !reduceMotion) {
+    root.classList.add("switching-theme");
+    const transition = document.startViewTransition(() => setTheme(theme));
+    transition.ready.catch(() => {});
+    transition.finished.then(() => root.classList.remove("switching-theme"));
+  } else {
+    setTheme(theme);
+  }
+
+  try {
+    localStorage.setItem(themeStorageKey, theme);
+  } catch {
+    // The switch still works on this page.
+  }
+}
+
 if (themeToggle) {
   restoreTheme();
   themeToggle.hidden = false;
-  themeToggle.addEventListener("click", () => {
-    const theme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-    setTheme(theme);
-    try {
-      localStorage.setItem(themeStorageKey, theme);
-    } catch {
-      // The switch still works on this page.
-    }
-  });
+  themeToggle.addEventListener("click", toggleTheme);
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) restoreTheme();
   });
