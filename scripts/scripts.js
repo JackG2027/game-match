@@ -1023,9 +1023,22 @@ if (resultsList) {
 
   const resultsStatus = document.querySelector("#results-status");
   const cardTemplate = document.querySelector("#game-card-template");
-  const budgetSelect = document.querySelector("#budget");
+  const budgetPicker = document.querySelector(".budget-picker");
+  const budgetButton = document.querySelector("#budget");
+  const budgetList = document.querySelector("#budget-options");
+  const budgetOptions = [...budgetList.querySelectorAll('[role="option"]')];
   const filters = document.querySelector(".results-filters");
-  budgetSelect.value = budget;
+
+  function displayBudget() {
+    for (const option of budgetOptions) {
+      const selected = option.value === budget;
+      option.setAttribute("aria-selected", String(selected));
+      if (selected) {
+        document.querySelector("#budget-value").textContent = option.textContent;
+      }
+    }
+  }
+  displayBudget();
 
   // Picks come in sets of three: every game that fits all four answers
   // first, then the close matches (one answer off). A set never mixes
@@ -1682,8 +1695,59 @@ if (resultsList) {
 
   // ===== RESULTS CONTROLS =====
 
-  budgetSelect.addEventListener("change", () => {
-    budget = budgetSelect.value;
+  function setBudgetOpen(open) {
+    budgetButton.setAttribute("aria-expanded", String(open));
+    budgetList.hidden = !open;
+    if (open) {
+      budgetList.querySelector('[aria-selected="true"]').focus({ preventScroll: true });
+      budgetList.scrollIntoView({ block: "nearest" });
+    }
+  }
+
+  budgetButton.addEventListener("click", () => setBudgetOpen(budgetList.hidden));
+  budgetPicker.addEventListener("keydown", (event) => {
+    if ((event.key === "Escape" || event.key === "Tab") && !budgetList.hidden) {
+      setBudgetOpen(false);
+      budgetButton.focus({ preventScroll: true });
+      return;
+    }
+
+    const index = budgetOptions.indexOf(event.target);
+    const last = budgetOptions.length - 1;
+    const destinations = {
+      ArrowDown: Math.min(index + 1, last),
+      ArrowUp: Math.max(index - 1, 0),
+      Home: 0,
+      End: last
+    };
+    if (!Object.hasOwn(destinations, event.key)) return;
+
+    event.preventDefault();
+    if (budgetList.hidden) {
+      setBudgetOpen(true);
+    } else {
+      budgetOptions[destinations[event.key]].focus();
+    }
+  });
+
+  function closeOutsideBudget(event) {
+    if (!budgetList.hidden && !budgetPicker.contains(event.target)) {
+      setBudgetOpen(false);
+    }
+  }
+  document.addEventListener("pointerdown", closeOutsideBudget);
+  document.addEventListener("focusin", closeOutsideBudget);
+
+  budgetList.addEventListener("click", (event) => {
+    const option = event.target.closest('[role="option"]');
+    if (!option) return;
+
+    setBudgetOpen(false);
+    budgetButton.focus({ preventScroll: true });
+    if (option.value === budget) return;
+
+    budget = option.value;
+    displayBudget();
     currentSet = 1;
     quizParams.delete("set");
     if (budget) {

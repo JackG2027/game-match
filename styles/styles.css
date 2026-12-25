@@ -1534,20 +1534,92 @@ body {
   font-size: var(--text-callout);
   font-weight: 700;
 }
+.budget-picker {
+  position: relative;
+  width: 9rem;
+  max-width: 100%;
+}
+#budget,
+#budget-options {
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--rule-base));
+  background: var(--surface);
+  color: var(--text);
+}
+#budget,
+#budget-options button {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) 1rem;
+  align-items: center;
+  column-gap: var(--space-2);
+  text-align: start;
+  line-height: 1.25;
+}
 #budget {
   min-height: 3rem;
   padding: 0 var(--space-4);
-  border: 1px solid var(--border);
   border-radius: var(--radius-pill);
-  background: var(--surface);
-  color: var(--text);
-  font: inherit;
-  cursor: pointer;
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+#budget svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 #budget:hover,
-#budget:has(option:checked:not([value=""])) {
+#budget[aria-expanded="true"] {
   border-color: var(--accent);
-  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+}
+#budget[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+#budget-options {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + var(--space-2));
+  inset-inline-start: 0;
+  padding: var(--space-1);
+  border-radius: var(--radius-card);
+  box-shadow: var(--glass-shadow);
+}
+#budget-options button {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: calc(var(--radius-card) - var(--space-1));
+  background: transparent;
+  color: inherit;
+  font-weight: 400;
+}
+#budget-options button:hover,
+#budget-options button:focus-visible {
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  outline-offset: -3px;
+}
+#budget-options [aria-selected="true"] {
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  color: color-mix(in srgb, var(--accent) 75%, var(--text));
+  font-weight: 700;
+}
+#budget-options [aria-selected="true"]::after {
+  content: "";
+  width: 0.375rem;
+  height: 0.75rem;
+  justify-self: center;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #budget svg {
+    transition: transform 160ms ease;
+  }
 }
 .card-price {
   display: block;

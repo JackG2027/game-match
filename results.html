@@ -125,15 +125,25 @@
         <p id="results-status" role="status"></p>
 
         <div class="results-filters" hidden>
-            <label for="budget">Budget (USD)</label>
-            <select id="budget" autocomplete="off">
-              <option value="">Any price</option>
-              <option value="0">Free only</option>
-              <option value="10">Up to $10</option>
-              <option value="20">Up to $20</option>
-              <option value="30">Up to $30</option>
-              <option value="40">Up to $40</option>
-            </select>
+          <label id="budget-label" for="budget">Budget (USD)</label>
+          <div class="budget-picker">
+            <button type="button" id="budget" aria-haspopup="listbox"
+              aria-expanded="false" aria-controls="budget-options"
+              aria-labelledby="budget-label budget-value">
+              <span id="budget-value">Any price</span>
+              <svg aria-hidden="true" viewBox="0 0 20 20">
+                <path d="M4 7l6 6 6-6" />
+              </svg>
+            </button>
+            <div id="budget-options" role="listbox" aria-labelledby="budget-label" hidden>
+              <button type="button" role="option" tabindex="-1" value="">Any price</button>
+              <button type="button" role="option" tabindex="-1" value="0">Free only</button>
+              <button type="button" role="option" tabindex="-1" value="10">Up to $10</button>
+              <button type="button" role="option" tabindex="-1" value="20">Up to $20</button>
+              <button type="button" role="option" tabindex="-1" value="30">Up to $30</button>
+              <button type="button" role="option" tabindex="-1" value="40">Up to $40</button>
+            </div>
+          </div>
           <button
             class="secondary-button"
             id="shuffle-picks"
